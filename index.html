@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MyPlayer is a black-and-white liquid-glass desktop suite for Windows with three focused apps: MyMusic, MyCinema and MyPhotos.">
+  <meta name="theme-color" content="#070707">
+  <meta name="color-scheme" content="dark">
+  <title>MyPlayer — Music, cinema and photos in one glass window</title>
+  <link rel="icon" href="assets/myplayer-64.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-glow" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-nav" id="siteNav">
+    <a class="brand" href="#top" aria-label="MyPlayer home">
+      <span class="brand-tile"><img src="assets/myplayer-64.png" alt="" width="32" height="32"></span>
+      <span class="brand-name">MyPlayer</span>
+      <span class="version-chip">1.4.3</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="#features">Features</a>
+      <a href="#inside">Inside</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-small" href="https://github.com/Master-112005/MyPlayer/releases/latest" target="_blank" rel="noopener">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-notes" aria-hidden="true">
+        <span style="--x:6%;--y:22%;--s:34px;--d:-2s">&#9835;</span>
+        <span style="--x:16%;--y:70%;--s:22px;--d:-5s">&#9834;</span>
+        <span style="--x:44%;--y:12%;--s:26px;--d:-4s">&#9834;</span>
+        <span style="--x:52%;--y:82%;--s:30px;--d:-1s">&#9835;</span>
+        <span style="--x:72%;--y:16%;--s:20px;--d:-6s">&#9835;</span>
+        <span style="--x:88%;--y:64%;--s:28px;--d:-3s">&#9834;</span>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy" data-reveal>
+          <span class="kicker"><span class="kicker-dot"></span>MyPlayer for Windows</span>
+          <h1>Music, cinema and photos.<br><span class="silver">One glass window.</span></h1>
+          <p class="lede">Three focused apps — <strong>MyMusic</strong>, <strong>MyCinema</strong> and <strong>MyPhotos</strong> — wrapped in a black-and-white liquid-glass interface that stays quiet while you play.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/Master-112005/MyPlayer/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-glass" href="#apps">Explore the apps</a>
+          </div>
+          <ul class="hero-meta" aria-label="At a glance">
+            <li>Windows 10 / 11 · x64</li>
+            <li>Offline by design</li>
+            <li>Version 1.4.3</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" data-reveal data-reveal-delay="120">
+          <div class="stage-halo" aria-hidden="true"></div>
+
+          <div class="device" data-tilt>
+            <div class="mw-shell" data-window aria-label="MyMusic player preview">
+              <header class="mw-topbar">
+                <div class="mw-brand">
+                  <button class="mw-back" id="mwBack" type="button" title="Back to home" aria-label="Back to home">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <span class="mw-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+                  <span>MyMusic</span>
+                </div>
+                <div class="mw-window-actions">
+                  <button class="mw-icon" id="mwRefresh" type="button" title="Refresh library" aria-label="Refresh library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 12-2L20 12M4 12l2.4 5a7 7 0 0 0 12-2"/></svg></button>
+                  <button class="mw-icon" id="mwSearch" type="button" title="Search library" aria-label="Search library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button>
+                  <button class="mw-icon" id="mwHome" type="button" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-7h6v7"/></svg></button>
+                  <button class="mw-icon" id="mwMinimize" type="button" title="Minimize to taskbar" aria-label="Minimize to taskbar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                  <button class="mw-icon mw-close" id="mwClose" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+                </div>
+              </header>
+
+              <section class="mw-content">
+                <div class="mw-eyebrow"><span id="mwLibraryLabel">LIBRARY</span><span id="mwTrackCount">24 SONGS</span></div>
+
+                <div class="mw-artwork-wrap" id="mwArtworkWrap">
+                  <div class="mw-glow"></div>
+                  <div class="mw-artwork">
+                    <div class="mw-cover"><span class="mw-glyph">&#9835;</span></div>
+                    <canvas class="mw-visualizer" id="mwVisualizer" aria-hidden="true"></canvas>
+                    <button class="mw-mode" id="mwMode" type="button" title="Switch to mini player" aria-label="Switch to mini player">
+                      <svg class="mw-shrink" viewBox="0 0 24 24"><path d="M8 3v5H3M16 21v-5h5M8 8 3 3M16 16l5 5"/></svg>
+                      <svg class="mw-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 21h5v-5M3 3l7 7M21 21l-7-7"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mw-track">
+                  <div class="mw-track-copy">
+                    <div class="mw-title-row">
+                      <h1 id="mwTitle">Glass Horizon</h1>
+                      <button class="mw-fav mw-fav-mini" id="mwFavMini" type="button" title="Add to favorites" aria-label="Add to favorites" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></button>
+                    </div>
+                    <p id="mwArtist">Liquid State &#183; Nocturne</p>
+                  </div>
+                  <div class="mw-track-actions">
+                    <button class="mw-fav" id="mwFav" type="button" title="Add to favorites" aria-label="Add to favorites" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></button>
+                    <button class="mw-add" id="mwAdd" type="button" title="Add to playlist" aria-label="Add current song to playlists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="mw-progress">
+                  <div class="mw-seek" id="mwSeek" role="slider" tabindex="0" aria-label="Seek through song" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="316" aria-valuetext="1:12 of 3:48" style="--progress:31.6%">
+                    <div class="mw-seek-rail"><span class="mw-seek-fill"></span><span class="mw-seek-thumb"></span></div>
+                  </div>
+                  <div class="mw-times"><span id="mwCurrent">1:12</span><span id="mwDuration">3:48</span></div>
+                </div>
+
+                <div class="mw-transport">
+                  <div class="mw-options">
+                    <button class="mw-control mw-secondary mw-options-btn" id="mwOptionsBtn" type="button" title="Playback options" aria-label="Playback options" aria-expanded="false" aria-controls="mwOptionsMenu">
+                      <svg class="mw-opt-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                      <svg class="mw-opt-shuffle" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                      <svg class="mw-opt-repeat" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2 21 6l-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>
+                      <svg class="mw-opt-repeat-one" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2 21 6l-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/><text x="12" y="15" text-anchor="middle" font-size="8" font-family="Arial" font-weight="700" fill="currentColor" stroke="none">1</text></svg>
+                    </button>
+                    <div class="mw-options-menu" id="mwOptionsMenu" role="group" aria-label="Playback options" hidden>
+                      <button class="mw-option" type="button" data-mw-mode="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Shuffle</span></button>
+                      <button class="mw-option" type="button" data-mw-mode="all" title="Repeat all" aria-label="Repeat all" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2 21 6l-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg><span>Repeat all</span></button>
+                      <button class="mw-option" type="button" data-mw-mode="one" title="Repeat one" aria-label="Repeat one" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2 21 6l-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/><text x="12" y="15" text-anchor="middle" font-size="8" font-family="Arial" font-weight="700" fill="currentColor" stroke="none">1</text></svg><span>Repeat one</span></button>
+                    </div>
+                  </div>
+                  <button class="mw-control" id="mwPrev" type="button" title="Previous song" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6 9 12l10 6V6Z"/></svg></button>
+                  <button class="mw-play" id="mwPlay" type="button" aria-label="Play" aria-pressed="false">
+                    <svg class="mw-play-icon" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z"/></svg>
+                    <svg class="mw-pause-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+                  </button>
+                  <button class="mw-control" id="mwNext" type="button" title="Next song" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l10 6-10 6V6Z"/></svg></button>
+                  <button class="mw-control mw-secondary" id="mwQueueBtn" type="button" title="Queue" aria-label="Show queue" aria-expanded="false" aria-controls="mwQueue"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10M4 21h10M18 16v7l3.5-2.2L18 16Z"/></svg></button>
+                </div>
+
+                <div class="mw-volume">
+                  <button class="mw-volume-btn" id="mwMute" type="button" aria-label="Mute" title="Mute">
+                    <svg class="mw-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
+                    <svg class="mw-sound-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9l5 6m0-6-5 6"/></svg>
+                  </button>
+                  <input type="range" id="mwVolume" min="0" max="100" step="2" value="75" aria-label="Volume">
+                  <span id="mwVolumeValue">75</span>
+                </div>
+
+                <div class="mw-queue" id="mwQueue" aria-label="Up next" hidden>
+                  <div class="mw-queue-head"><span class="mw-kicker">UP NEXT</span><button class="mw-icon" id="mwQueueClose" type="button" title="Close queue" aria-label="Close queue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                  <div class="mw-queue-list" id="mwQueueList"></div>
+                </div>
+
+                <div class="mw-home" id="mwHomePanel" hidden>
+                  <div class="mw-home-head"><span class="mw-kicker">YOUR MUSIC</span><h2>Home</h2></div>
+                  <label class="mw-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+                    <input id="mwSearchInput" type="search" placeholder="Search songs, artists, albums" aria-label="Search songs, artists, albums">
+                  </label>
+                  <div class="mw-cards">
+                    <button class="mw-card" id="mwAllSongs" type="button"><span class="mw-card-icon">&#9835;</span><strong>All Songs</strong><small>24 songs</small></button>
+                    <button class="mw-card" id="mwFavoritesCard" type="button"><span class="mw-card-icon mw-heart"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></span><strong>Favorites</strong><small>6 songs</small></button>
+                  </div>
+                  <div class="mw-playlists">
+                    <button class="mw-playlist" type="button"><span>Late Night</span><small>12 songs</small></button>
+                    <button class="mw-playlist" type="button"><span>Focus</span><small>8 songs</small></button>
+                  </div>
+                  <button class="mw-nowbar" id="mwNowbar" type="button" aria-label="Open player">
+                    <span class="mw-now-art">&#9835;</span>
+                    <span class="mw-now-copy"><strong id="mwNowTitle">Glass Horizon</strong><small id="mwNowArtist">Liquid State</small></span>
+                    <span class="mw-now-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                  </button>
+                </div>
+              </section>
+
+              <button class="mw-minibar" id="mwMinibar" type="button" aria-label="Restore MyMusic">
+                <span class="mw-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <span class="mw-minibar-copy"><strong id="mwMiniTitle">Glass Horizon</strong><small id="mwMiniState">Playing &#183; Liquid State</small></span>
+                <span class="mw-minibar-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+              </button>
+
+              <div class="mw-toast" id="mwToast" role="status" aria-live="polite"></div>
+            </div>
+
+            <button class="mw-reopen" id="mwReopen" type="button">
+              <span class="mw-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+              Reopen MyMusic
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPS ============ -->
+    <section class="section" id="apps">
+      <div class="section-head" data-reveal>
+        <span class="kicker">Three apps, one install</span>
+        <h2>Each one does one thing well.</h2>
+        <p>The installer sets up MyMusic, MyCinema and MyPhotos side by side — each with its own Start menu shortcut that opens straight into the app.</p>
+      </div>
+
+      <div class="app-grid">
+        <article class="app-card" data-reveal>
+          <div class="app-card-top">
+            <span class="app-icon"><img src="assets/mymusic-128.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+            <span class="app-index">01</span>
+          </div>
+          <h3>MyMusic</h3>
+          <p>A library, a queue, a visualizer. Playlists, favourites, folder watching and an audio-reactive canvas in a small glass window.</p>
+          <ul class="app-list">
+            <li>Playlists, favourites &amp; recommendations</li>
+            <li>Watches your music folder for changes</li>
+            <li>Mini player &amp; optional colour notes</li>
+          </ul>
+        </article>
+
+        <article class="app-card" data-reveal data-reveal-delay="90">
+          <div class="app-card-top">
+            <span class="app-icon"><img src="assets/mycinema-128.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+            <span class="app-index">02</span>
+          </div>
+          <h3>MyCinema</h3>
+          <p>Point it at a folder of videos. It scans, builds a poster library and plays through libmpv with FFmpeg for broad codec support.</p>
+          <ul class="app-list">
+            <li>MP4, MKV, WebM, AVI, MPEG &amp; more</li>
+            <li>Resume positions, subtitle settings</li>
+            <li>Optional volume boost up to 200%</li>
+          </ul>
+        </article>
+
+        <article class="app-card" data-reveal data-reveal-delay="180">
+          <div class="app-card-top">
+            <span class="app-icon"><img src="assets/myphotos-128.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
+            <span class="app-index">03</span>
+          </div>
+          <h3>MyPhotos</h3>
+          <p>A searchable gallery for every format you throw at it — including the ones browsers usually give up on — with a full viewer and editor.</p>
+          <ul class="app-list">
+            <li>HEIC, TIFF, DNG &amp; camera RAW</li>
+            <li>Apple Photos library as a folder</li>
+            <li>Lightroom-style edits &amp; slideshows</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="section-head" data-reveal>
+        <span class="kicker">The details</span>
+        <h2>Glass, but built like a tool.</h2>
+        <p>No accounts, no dashboards, no framework bloat. Just a fast local player with an interface that knows when to get out of the way.</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card bento-wide" data-reveal>
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M3.5 9.5h17M8 4.5v15"/></svg></span>
+          <h3>Liquid Glass, all the way down</h3>
+          <p>Blurred glass panels, hairline borders and monochrome gradients across every window, menu, queue and control. Rounded corners, no chrome, no clutter.</p>
+        </article>
+
+        <article class="bento-card" data-reveal data-reveal-delay="80">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" opacity=".35"/><path d="M7.5 16.5a6.4 6.4 0 0 1 9 0M5 19.5a10 10 0 0 1 14 0M10 13.5a3 3 0 0 1 4 0"/></svg></span>
+          <h3>Reads your metadata</h3>
+          <p>ID3, FLAC and more through music-metadata — titles, artists, album art and lyrics, without renaming a single file.</p>
+        </article>
+
+        <article class="bento-card" data-reveal data-reveal-delay="160">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.6 7 9.5 4-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
+          <h3>Your files stay yours</h3>
+          <p>No sign-in, no cloud, no telemetry uploads. Crash reports are kept locally, and every file is decoded on your own machine.</p>
+        </article>
+
+        <article class="bento-card" data-reveal>
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="10" cy="19" r="1.6"/></svg></span>
+          <h3>A queue you can feel</h3>
+          <p>Drag to reorder, swipe to play next or remove, and colour the mini player edge with the album art. Small touches, constantly used.</p>
+        </article>
+
+        <article class="bento-card" data-reveal data-reveal-delay="80">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg></span>
+          <h3>Built to see everything</h3>
+          <p>Poster frames are generated from your own videos, while HEIC, RAW and Apple Photos originals render through an on-device decode cache.</p>
+        </article>
+
+        <article class="bento-card bento-full" data-reveal data-reveal-delay="160">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 11h6l-1 9 8-12h-6l1-8Z"/></svg></span>
+          <h3>Small window energy</h3>
+          <p>A frameless Electron window drawn with plain HTML, CSS and JavaScript. Three apps, one installer, and nothing running in the background that you didn't ask for.</p>
+          <div class="bento-art" aria-hidden="true"><i>&#9835;</i><i>&#9654;</i><i>&#9635;</i></div>
+        </article>
+      </div>
+
+      <div class="spec-strip" data-reveal>
+        <div><span class="spec-label">Platform</span><strong>Windows 10 / 11 · x64</strong></div>
+        <div><span class="spec-label">Video engine</span><strong>libmpv + FFmpeg</strong></div>
+        <div><span class="spec-label">Photo engine</span><strong>HEIC · TIFF · DNG · RAW</strong></div>
+        <div><span class="spec-label">Runtime</span><strong>Electron 45 · vanilla JS</strong></div>
+      </div>
+    </section>
+
+    <!-- ============ SHOWCASE ============ -->
+    <section class="section inside" id="inside">
+      <div class="section-head" data-reveal>
+        <span class="kicker">Inside the glass</span>
+        <h2>Take a closer look.</h2>
+        <p>A deliberately small interface: a home screen of cards, a floating queue, and a now-playing bar that grows into the full player.</p>
+      </div>
+
+      <div class="showcase" data-reveal>
+        <div class="tab-rail" role="tablist" aria-label="App previews">
+          <button class="tab" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="true" tabindex="0">MyMusic</button>
+          <button class="tab" role="tab" id="tab-cinema" aria-controls="panel-cinema" aria-selected="false" tabindex="-1">MyCinema</button>
+          <button class="tab" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1">MyPhotos</button>
+          <span class="tab-glider" aria-hidden="true"></span>
+        </div>
+
+        <div class="tab-panels">
+          <!-- Music -->
+          <div class="tab-panel" id="panel-music" role="tabpanel" aria-labelledby="tab-music" tabindex="0">
+            <div class="panel-copy">
+              <span class="kicker">MyMusic</span>
+              <h3>A home for the library.</h3>
+              <p>Recent plays, favourites and playlists sit behind one quiet home screen, above a persistent now-playing bar. Search understands artists, albums and lyrics.</p>
+              <ul class="panel-list">
+                <li>Manual or title sorting with drag-to-reorder</li>
+                <li>Audio-reactive visualizer drawn on canvas</li>
+                <li>Recommendations based on what you actually play</li>
+              </ul>
+            </div>
+
+            <div class="panel-visual">
+              <div class="sx-frame" data-sx-frame data-sx-w="350" data-sx-h="600">
+              <div class="sx-window sx-music" aria-label="MyMusic home preview">
+                <section class="sx-home">
+                  <div class="sx-home-notes" aria-hidden="true">
+                    <span style="--x:8%;--y:16%;--s:26px">&#9835;</span>
+                    <span style="--x:76%;--y:10%;--s:20px">&#9834;</span>
+                    <span style="--x:62%;--y:44%;--s:34px">&#9835;</span>
+                    <span style="--x:14%;--y:58%;--s:18px">&#9834;</span>
+                    <span style="--x:82%;--y:66%;--s:24px">&#9835;</span>
+                    <span style="--x:38%;--y:34%;--s:16px">&#9834;</span>
+                  </div>
+
+                  <div class="sx-home-head">
+                    <div class="sx-home-head-left">
+                      <span class="sx-kicker">YOUR MUSIC</span>
+                      <div class="sx-home-title-row">
+                        <h2>Home</h2>
+                        <button class="sx-icon sx-rec-toggle" id="sxRecToggle" type="button" aria-label="Show recommendations" aria-expanded="false" title="Show recommendations">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="sx-home-actions">
+                      <button class="sx-icon" type="button" aria-label="Refresh library" title="Refresh library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 12-2L20 12M4 12l2.4 5a7 7 0 0 0 12-2"/></svg></button>
+                      <button class="sx-icon" type="button" aria-label="Search songs" title="Search songs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button>
+                      <button class="sx-icon" type="button" aria-label="Create playlist" title="Create playlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                      <button class="sx-icon" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0 1.065-2.572c-1.756-.426-1.756-2.924 0-3.35A1.724 1.724 0 0 0 5.382 7.78c-.94-1.543.826-3.31 2.37-2.37.996.608 2.27.078 2.573-1.066z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button>
+                      <button class="sx-icon" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-7h6v7"/></svg></button>
+                      <button class="sx-icon" type="button" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                      <button class="sx-icon sx-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+                    </div>
+                  </div>
+
+                  <div class="sx-home-scroll">
+                    <section class="sx-rec-card" id="sxRecCard" aria-label="Personalized song recommendations" hidden>
+                      <button class="sx-rec-head" type="button" aria-label="Open all recommendations">
+                        <span class="sx-rec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span>
+                        <span class="sx-rec-copy"><strong>Recommendations</strong><small>Based on your listening</small></span>
+                        <span class="sx-rec-see-all">See all <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span>
+                      </button>
+                      <div class="sx-rec-preview">
+                        <button class="sx-rec-song" type="button"><span class="sx-rec-art t1"></span><span class="sx-rec-copy"><strong>Glass Horizon</strong><small>Liquid State</small></span></button>
+                        <button class="sx-rec-song" type="button"><span class="sx-rec-art t2"></span><span class="sx-rec-copy"><strong>Slow Motion</strong><small>Vela Park</small></span></button>
+                        <button class="sx-rec-song" type="button"><span class="sx-rec-art t3"></span><span class="sx-rec-copy"><strong>Silverline</strong><small>Ahri Moon</small></span></button>
+                        <button class="sx-rec-song" type="button"><span class="sx-rec-art t4"></span><span class="sx-rec-copy"><strong>Afterglow</strong><small>Liquid State</small></span></button>
+                        <button class="sx-rec-song" type="button"><span class="sx-rec-art t5"></span><span class="sx-rec-copy"><strong>Paper Moons</strong><small>Sable Coast</small></span></button>
+                        <button class="sx-rec-song" type="button"><span class="sx-rec-art t6"></span><span class="sx-rec-copy"><strong>Static Bloom</strong><small>Vela Park</small></span></button>
+                      </div>
+                    </section>
+
+                    <div class="sx-shortcut-grid">
+                      <button class="sx-home-card" type="button">
+                        <span class="sx-home-card-icon">&#9835;</span>
+                        <strong>All Songs</strong>
+                        <small>1,204 songs</small>
+                      </button>
+                      <button class="sx-home-card" type="button">
+                        <span class="sx-home-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></span>
+                        <strong>Favorites</strong>
+                        <small>86 songs</small>
+                      </button>
+                    </div>
+
+                    <div class="sx-playlist-grid">
+                      <button class="sx-home-card sx-playlist-card" type="button">
+                        <span class="sx-home-card-icon">&#9834;</span>
+                        <strong>Late Night</strong>
+                        <small>42 songs</small>
+                      </button>
+                      <button class="sx-home-card sx-playlist-card" type="button">
+                        <span class="sx-home-card-icon">&#9834;</span>
+                        <strong>Glass Piano</strong>
+                        <small>28 songs</small>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="sx-now-playing">
+                    <button class="sx-np-open" id="sxNpOpen" type="button" aria-label="Open player">
+                      <span class="sx-np-art">&#9835;</span>
+                      <span class="sx-np-copy"><strong id="sxNowTitle">Glass Horizon</strong><small id="sxNowArtist">Liquid State</small></span>
+                    </button>
+                    <button class="sx-np-play is-playing" id="sxMusicPlay" type="button" aria-label="Pause" title="Pause">
+                      <svg class="sx-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg>
+                      <svg class="sx-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+                    </button>
+                  </div>
+                </section>
+              </div>
+              </div>
+            </div>
+          </div>
+          <!-- Cinema -->
+          <div class="tab-panel" id="panel-cinema" role="tabpanel" aria-labelledby="tab-cinema" tabindex="0" hidden>
+            <div class="panel-copy">
+              <span class="kicker">MyCinema</span>
+              <h3>Your folders, on a bigger screen.</h3>
+              <p>Add video folders once, and MyCinema builds a poster grid from the files themselves. Playback is handled by the bundled MPV engine inside a rounded glass frame.</p>
+              <ul class="panel-list">
+                <li>Poster frames generated automatically</li>
+                <li>Subtitles, audio tracks and resume points</li>
+                <li>Volume boost up to 200%, with a warning first</li>
+              </ul>
+            </div>
+
+            <div class="panel-visual">
+              <div class="sx-frame" data-sx-frame data-sx-w="700" data-sx-h="600">
+              <div class="sx-window sx-cinema" aria-label="MyCinema library preview">
+                <header class="sx-topbar sx-cinema-topbar">
+                  <div class="sx-cinema-brand"><span class="sx-kicker">MY CINEMA</span><strong>MyCinema</strong></div>
+                  <label class="sx-cinema-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+                    <input id="sxCinemaSearch" type="search" placeholder="Search videos" aria-label="Search videos">
+                  </label>
+                  <div class="sx-actions">
+                    <button class="sx-icon" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35A1.724 1.724 0 0 0 5.382 7.78c-.94-1.543.826-3.31 2.37-2.37.996.608 2.27.078 2.573-1.066z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button>
+                    <button class="sx-icon" type="button" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                    <button class="sx-icon sx-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+                  </div>
+                </header>
+
+                <div class="sx-cinema-library">
+                  <div class="sx-video-grid" id="sxVideoGrid">
+                    <button class="sx-video" type="button" data-title="Northern Lights" data-meta="2024 · 1:42:08 · MKV" data-tone="1">
+                      <span class="sx-poster tone-1"><span class="sx-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 9 5-9 5V7Z"/></svg></span><span class="sx-poster-label">RECENTLY ADDED</span></span>
+                      <span class="sx-video-info"><strong>Northern Lights</strong><small>2024 · 1:42:08 · MKV</small></span>
+                    </button>
+                    <button class="sx-video" type="button" data-title="Desert Drive" data-meta="2023 · 58:14 · MP4" data-tone="2">
+                      <span class="sx-poster tone-2"><span class="sx-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 9 5-9 5V7Z"/></svg></span></span>
+                      <span class="sx-video-info"><strong>Desert Drive</strong><small>2023 · 58:14 · MP4</small></span>
+                    </button>
+                    <button class="sx-video" type="button" data-title="Deep Water" data-meta="2024 · 1:12:40 · WebM" data-tone="3">
+                      <span class="sx-poster tone-3"><span class="sx-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 9 5-9 5V7Z"/></svg></span></span>
+                      <span class="sx-video-info"><strong>Deep Water</strong><small>2024 · 1:12:40 · WebM</small></span>
+                    </button>
+                    <button class="sx-video" type="button" data-title="City Rain" data-meta="2022 · 44:03 · MKV" data-tone="4">
+                      <span class="sx-poster tone-4"><span class="sx-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 9 5-9 5V7Z"/></svg></span></span>
+                      <span class="sx-video-info"><strong>City Rain</strong><small>2022 · 44:03 · MKV</small></span>
+                    </button>
+                    <button class="sx-video" type="button" data-title="Sunroom" data-meta="2024 · 26:31 · MP4" data-tone="5">
+                      <span class="sx-poster tone-5"><span class="sx-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 9 5-9 5V7Z"/></svg></span></span>
+                      <span class="sx-video-info"><strong>Sunroom</strong><small>2024 · 26:31 · MP4</small></span>
+                    </button>
+                    <button class="sx-video" type="button" data-title="Night Train" data-meta="2023 · 1:05:22 · AVI" data-tone="6">
+                      <span class="sx-poster tone-6"><span class="sx-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 9 5-9 5V7Z"/></svg></span></span>
+                      <span class="sx-video-info"><strong>Night Train</strong><small>2023 · 1:05:22 · AVI</small></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="sx-cplayer" id="sxCinemaPlayer" hidden>
+                  <div class="sx-cp-video tone-1" id="sxVideoFrame" aria-hidden="true"></div>
+
+                  <div class="sx-cp-title" id="sxVideoTitle">Northern Lights</div>
+
+                  <nav class="sx-cp-tracks" aria-label="Video tracks">
+                    <button class="sx-cp-glass sx-cp-track" type="button" title="Choose audio track" aria-label="Choose audio track">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM16 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg>
+                      <span>Audio</span>
+                    </button>
+                    <button class="sx-cp-glass sx-cp-track" type="button" title="Choose subtitle track" aria-label="Choose subtitle track">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4m2 0h4M7 14h3m3 0h4"/></svg>
+                      <span>Subtitles</span>
+                    </button>
+                  </nav>
+
+                  <div class="sx-cp-top">
+                    <div class="sx-cp-volume" title="Volume">
+                      <button class="sx-cp-mute" id="sxVideoMute" type="button" aria-label="Mute" title="Mute">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 0a5 5 0 0 1 0 6"/></svg>
+                      </button>
+                      <input id="sxVideoVolume" type="range" min="0" max="100" value="75" aria-label="Volume">
+                      <output id="sxVideoVolumeValue" for="sxVideoVolume">75%</output>
+                    </div>
+                    <button class="sx-cp-glass sx-cp-round" id="sxVideoSettings" type="button" aria-label="Video settings" title="Video settings" aria-expanded="false">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0 1.065-2.572c-1.756-.426-1.756-2.924 0-3.35A1.724 1.724 0 0 0 5.382 7.78c-.94-1.543.826-3.31 2.37-2.37.996.608 2.27.078 2.573-1.066z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+                    </button>
+                    <button class="sx-cp-glass sx-cp-round" id="sxCinemaClose" type="button" aria-label="Close video" title="Close">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                    </button>
+                  </div>
+
+                  <button class="sx-cp-glass sx-cp-skip sx-cp-back" id="sxVideoBack" type="button" aria-label="Back 10 seconds" title="Back 10 seconds">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.4 7.6H4.2V2.5M4.3 7.6a12.4 12.4 0 1 1-.1 16.7"/><text x="16" y="20.4">10</text></svg>
+                  </button>
+                  <button class="sx-cp-glass sx-cp-center" id="sxVideoPlay" type="button" aria-label="Play" title="Play">
+                    <svg class="sx-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                    <svg class="sx-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg>
+                  </button>
+                  <button class="sx-cp-glass sx-cp-skip sx-cp-forward" id="sxVideoForward" type="button" aria-label="Forward 10 seconds" title="Forward 10 seconds">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22.6 7.6h5.2V2.5m-.1 5.1a12.4 12.4 0 1 0 .1 16.7"/><text x="16" y="20.4">10</text></svg>
+                  </button>
+                  <button class="sx-cp-glass sx-cp-full" type="button" aria-label="Fullscreen" title="Fullscreen">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
+                  </button>
+
+                  <section class="sx-cp-bottom" aria-label="Video timeline">
+                    <span class="sx-cp-time" id="sxVideoCurrent">42:18</span>
+                    <input id="sxVideoSeek" type="range" min="0" max="1000" value="412" aria-label="Seek video">
+                    <span class="sx-cp-time sx-cp-duration" id="sxVideoRemaining">-59:50</span>
+                  </section>
+
+                  <section class="sx-cp-settings" id="sxVideoSettingsPanel" aria-label="Video settings" hidden>
+                    <div class="sx-cp-settings-head">Video settings</div>
+                    <button class="sx-cp-setting" type="button" data-setting="position">
+                      <span>Subtitle bottom</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+                    </button>
+                    <button class="sx-cp-setting" type="button" data-setting="size">
+                      <span>Subtitle size medium</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+                    </button>
+                  </section>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photos -->
+          <div class="tab-panel" id="panel-photos" role="tabpanel" aria-labelledby="tab-photos" tabindex="0" hidden>
+            <div class="panel-copy">
+              <span class="kicker">MyPhotos</span>
+              <h3>Every format, one gallery.</h3>
+              <p>Browse normal web formats directly, and let the on-device decoder turn HEIC, TIFF, ProRAW and camera RAW into fast, colour-faithful thumbnails.</p>
+              <ul class="panel-list">
+                <li>Apple Photos libraries appear as folders</li>
+                <li>Favourites, selection and move-to-folder</li>
+                <li>Viewer with zoom, info, edits and slideshow</li>
+              </ul>
+            </div>
+
+            <div class="panel-visual">
+              <div class="sx-frame" data-sx-frame data-sx-w="1000" data-sx-h="720">
+              <div class="sx-window sx-photos" aria-label="MyPhotos library preview">
+                <header class="sx-topbar sx-photos-topbar">
+                  <div class="sx-photos-brand">
+                    <span class="sx-photos-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="3.4"/><circle cx="9" cy="10" r="1.7"/><path d="m4.4 17.4 4.7-4.2 3.2 2.7 3.1-2.5 4.2 4"/></svg></span>
+                    <div><span class="sx-kicker">MY PHOTOS</span><strong>MyPhotos</strong></div>
+                  </div>
+                  <label class="sx-photos-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+                    <input type="search" placeholder="Search photos" aria-label="Search photos">
+                    <kbd>/</kbd>
+                  </label>
+                  <div class="sx-actions">
+                    <button class="sx-select" type="button">Select</button>
+                    <button class="sx-icon" type="button" aria-label="Start slideshow" title="Start slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 9 5-9 5V7Z"/></svg></button>
+                    <button class="sx-icon" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35A1.724 1.724 0 0 0 5.382 7.78c-.94-1.543.826-3.31 2.37-2.37.996.608 2.27.078 2.573-1.066z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button>
+                    <button class="sx-icon" type="button" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                    <button class="sx-icon sx-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+                  </div>
+                </header>
+
+                <div class="sx-photos-toolbar">
+                  <div class="sx-chips" role="tablist" aria-label="Filter by folder">
+                    <button class="sx-chip is-on" type="button" data-filter="all" aria-pressed="true">All photos <span>1,204</span></button>
+                    <button class="sx-chip" type="button" data-filter="camera" aria-pressed="false">Camera <span>486</span></button>
+                    <button class="sx-chip" type="button" data-filter="iphone" aria-pressed="false">iPhone <span>512</span></button>
+                    <button class="sx-chip" type="button" data-filter="wallpapers" aria-pressed="false">Wallpapers <span>206</span></button>
+                  </div>
+                  <label class="sx-sort">Sort by
+                    <select aria-label="Sort photos"><option>Newest</option><option>Oldest</option><option>Name</option></select>
+                  </label>
+                </div>
+
+                <div class="sx-photos-summary"><span id="sxPhotoSummary">1,204 photos</span><span>Tip: HEIC, DNG and camera RAW open in the viewer</span></div>
+
+                <div class="sx-photo-grid" id="sxPhotoGrid">
+                  <button class="sx-photo p1" type="button" data-group="camera" data-title="Morning Fog" data-date="12 March 2024"><span></span></button>
+                  <button class="sx-photo p2" type="button" data-group="iphone" data-title="Low Tide" data-date="9 March 2024"><span></span></button>
+                  <button class="sx-photo p3" type="button" data-group="wallpapers" data-title="Glass Study" data-date="2 March 2024"><span></span></button>
+                  <button class="sx-photo p4" type="button" data-group="camera" data-title="Pine Line" data-date="26 February 2024"><span></span></button>
+                  <button class="sx-photo p5" type="button" data-group="iphone" data-title="Stairwell" data-date="18 February 2024"><span></span></button>
+                  <button class="sx-photo p6" type="button" data-group="wallpapers" data-title="Soft Light" data-date="11 February 2024"><span></span></button>
+                  <button class="sx-photo p7" type="button" data-group="camera" data-title="North Coast" data-date="4 February 2024"><span></span></button>
+                  <button class="sx-photo p8" type="button" data-group="iphone" data-title="Window Seat" data-date="29 January 2024"><span></span></button>
+                  <button class="sx-photo p9" type="button" data-group="camera" data-title="Quiet Street" data-date="20 January 2024"><span></span></button>
+                  <button class="sx-photo p10" type="button" data-group="wallpapers" data-title="Paper Sky" data-date="12 January 2024"><span></span></button>
+                </div>
+
+                <div class="sx-photo-viewer" id="sxPhotoViewer" hidden>
+                  <header class="sx-pv-topbar">
+                    <div class="sx-pv-left">
+                      <button class="sx-pv-pill" type="button" title="Image information (I)" aria-label="Image information">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>
+                        <span>Info</span>
+                      </button>
+                      <button class="sx-pv-pill" type="button" title="Edit photo (E)" aria-label="Edit photo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M15 7h5M4 17h5M14 17h6"/><circle cx="12.5" cy="7" r="2.1"/><circle cx="11" cy="17" r="2.1"/></svg>
+                        <span>Edit</span>
+                      </button>
+                    </div>
+
+                    <div class="sx-pv-title">
+                      <strong id="sxViewerTitle">Morning Fog.jpg</strong>
+                      <span id="sxViewerSub">4032 × 3024 · JPEG · 12.4 MB</span>
+                    </div>
+
+                    <div class="sx-pv-right">
+                      <button class="sx-pv-win sx-pv-delete" type="button" title="Move to Recycle Bin" aria-label="Move to Recycle Bin">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 4.5h5M6.5 7l.8 11.2a1.8 1.8 0 0 0 1.8 1.7h5.8a1.8 1.8 0 0 0 1.8-1.7L17.5 7"/><path d="M10 10.5v5.8M14 10.5v5.8"/></svg>
+                      </button>
+                      <button class="sx-pv-win sx-pv-fav" id="sxViewerFav" type="button" title="Add to favourites" aria-label="Add to favourites" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 4.9 13.3a4.6 4.6 0 0 1 6.5-6.5l.6.6.6-.6a4.6 4.6 0 0 1 6.5 6.5Z"/></svg>
+                      </button>
+                      <button class="sx-pv-win" type="button" title="Fullscreen (F)" aria-label="Fullscreen">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
+                      </button>
+                      <button class="sx-pv-win" type="button" title="Minimize" aria-label="Minimize">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+                      </button>
+                      <button class="sx-pv-win sx-pv-close" id="sxViewerClose" type="button" title="Close" aria-label="Close">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                      </button>
+                    </div>
+                  </header>
+
+                  <section class="sx-pv-stage" aria-label="Photo viewer">
+                    <button class="sx-pv-nav prev" id="sxViewerPrev" type="button" title="Previous photo" aria-label="Previous photo">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6.5-6 5.5 6 5.5"/></svg>
+                    </button>
+
+                    <div class="sx-pv-canvas">
+                      <div class="sx-pv-photo p1" id="sxViewerPhoto"><span></span></div>
+                    </div>
+
+                    <button class="sx-pv-nav next" id="sxViewerNext" type="button" title="Next photo" aria-label="Next photo">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6.5 6 5.5-6 5.5"/></svg>
+                    </button>
+
+                    <div class="sx-pv-zoom" role="group" aria-label="Zoom">
+                      <button type="button" data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
+                      <span id="sxViewerZoomLabel">100%</span>
+                      <button type="button" data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+                      <button type="button" data-zoom="fit" title="Fit to window" aria-label="Fit to window">Fit</button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq-section" id="faq">
+      <div class="section-head" data-reveal>
+        <span class="kicker">Questions</span>
+        <h2>The short answers.</h2>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details class="faq-item" open>
+          <summary>Does MyPlayer run on macOS or Linux?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>Not right now. MyPlayer is built and packaged for Windows x64, and the installer is an NSIS package for Windows 10 and 11.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which video formats can MyCinema play?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>Playback goes through libmpv with FFmpeg, covering common MP4/MOV, MKV/WebM, AVI, MPEG, FLV and Ogg containers. Container support isn't a promise that every codec or every damaged, encrypted or proprietary file will decode — no player can guarantee that.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can MyPhotos really open HEIC and RAW?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>Yes. Normal web image formats display directly; HEIC/HEIF is decoded with libheif, and TIFF, DNG/Apple ProRAW and camera RAW files render through an on-device decode cache. RAW files use the camera's embedded preview so colours match the camera.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does anything leave my computer?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>No. There are no accounts and no cloud sync, and crash minidumps are stored locally rather than uploaded. Everything is read from the folders you choose and decoded on your device.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I install it?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>Download the latest installer from GitHub Releases and run it. One installer adds all three apps, each with its own Start menu and desktop shortcut.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="download" id="download">
+      <div class="download-panel" data-reveal>
+        <div class="download-glow" aria-hidden="true"></div>
+        <span class="kicker kicker-center">Ready when you are</span>
+        <h2>Install once.<br><span class="silver">Play everything.</span></h2>
+        <p>Three apps, one black-and-white glass suite for Windows. No account required.</p>
+        <div class="hero-cta center">
+          <a class="btn btn-primary" href="https://github.com/Master-112005/MyPlayer/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+            Download MyPlayer 1.4.3
+          </a>
+          <a class="btn btn-glass" href="https://github.com/Master-112005/MyPlayer" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <p class="download-note">Windows 10 / 11 · x64 · NSIS installer</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="MyPlayer home">
+          <span class="brand-tile"><img src="assets/myplayer-64.png" alt="" width="32" height="32"></span>
+          <span class="brand-name">MyPlayer</span>
+        </a>
+        <p>A black-and-white liquid-glass player for music, video and photos.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <span class="footer-title">Product</span>
+        <a href="#apps">Apps</a>
+        <a href="#features">Features</a>
+        <a href="#inside">Inside</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <span class="footer-title">Resources</span>
+        <a href="https://github.com/Master-112005/MyPlayer/releases/latest" target="_blank" rel="noopener">Download</a>
+        <a href="https://github.com/Master-112005/MyPlayer" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Master-112005/MyPlayer/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-party notices</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MyPlayer · Version 1.4.3</span>
+      <span>Made for Windows. Built with glass.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
