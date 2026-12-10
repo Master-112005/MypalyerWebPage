@@ -458,6 +458,7 @@
     var addBtn = byId("mwAdd");
     var muteBtn = byId("mwMute");
     var volumeBar = byId("mwVolume");
+    var volumeValue = byId("mwVolumeValue");
     var optionsBtn = byId("mwOptionsBtn");
     var optionsMenu = byId("mwOptionsMenu");
     var optionBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mw-mode]"));
@@ -470,20 +471,30 @@
     var visualizer = byId("mwVisualizer");
     var artworkWrap = byId("mwArtworkWrap");
     var modeBtn = byId("mwMode");
+    var coverArt = byId("mwCoverArt");
+    if (coverArt) {
+      coverArt.addEventListener("error", function () { coverArt.hidden = true; });
+    }
 
     var tracks = [
-      { title: "Glass Horizon", artist: "Liquid State", album: "Nocturne", seconds: 228 },
-      { title: "Slow Motion", artist: "Vela Park", album: "Night Drive", seconds: 252 },
-      { title: "Silverline", artist: "Ahri Moon", album: "Polaroid", seconds: 185 },
-      { title: "Afterglow", artist: "Liquid State", album: "Nocturne", seconds: 276 }
+      { title: "One More Time", artist: "Luka Kloser", album: "Moonfall", seconds: 177, file: "assets/MOONFALL Luka Kloser - One More Time.mp3", cover: "assets/cover-moonfall.jpg" },
+      { title: "All The Stars", artist: "Kendrick Lamar, SZA", album: "Black Panther", seconds: 232, file: "assets/All The Stars (From \uFF02Black Panther\uFF1A The Album\uFF02).mp3", cover: "assets/cover-all-the-stars.jpg" },
+      { title: "Empire State Of Mind", artist: "JAY-Z, Alicia Keys", album: "The Blueprint 3", seconds: 277, file: "assets/Empire State Of Mind.mp3", cover: "assets/cover-empire-state.jpg" },
+      { title: "Leaving Home", artist: "Simon Franglen", album: "Avatar: The Way of Water", seconds: 208, file: "assets/Leaving Home.mp3", cover: "assets/cover-leaving-home.jpg" }
     ];
     var index = 0;
-    var position = 72;
+    var position = 0;
     var playing = false;
     var volume = 75;
     var muted = false;
     var shuffle = false;
     var repeat = "off";
+    var audioIndex = 0;
+    var audio = byId("mwAudio");
+    audio.preload = "metadata";
+    audio.volume = volume / 100;
+    audio.src = encodeURI(tracks[0].file);
+    audio.load();
     var favorites = {};
     var toastTimer = 0;
     var seekPointer = false;
@@ -512,10 +523,22 @@
       duration.textContent = formatTime(track.seconds);
     }
 
+    function seekToPosition(value) {
+      var total = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[index].seconds;
+      position = Math.max(0, Math.min(total, value));
+      try { audio.currentTime = position; } catch (error) {}
+      updateProgress();
+    }
+
     function updateTrack() {
       var track = tracks[index];
       title.textContent = track.title;
       artist.textContent = track.artist + " \u00b7 " + track.album;
+      if (coverArt) {
+        coverArt.hidden = false;
+        coverArt.src = encodeURI(track.cover);
+        coverArt.alt = track.title + " album artwork";
+      }
       updateProgress();
       updateQueue();
       byId("mwNowTitle").textContent = track.title;
@@ -531,8 +554,7 @@
       });
     }
 
-    function setPlaying(next) {
-      playing = next;
+    function paintPlaying() {
       shell.classList.toggle("is-playing", playing);
       playBtn.setAttribute("aria-pressed", String(playing));
       playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
@@ -541,12 +563,71 @@
       if (playing) startVisualizer(); else stopVisualizer();
     }
 
+    function loadTrackSource() {
+      audioIndex = index;
+      audio.src = encodeURI(tracks[index].file);
+      audio.load();
+    }
+
+    function setPlaying(next) {
+      if (next) {
+        if (audioIndex !== index) loadTrackSource();
+        var attempt = audio.play();
+        if (attempt && attempt.catch) {
+          attempt.catch(function () {
+            playing = false;
+            paintPlaying();
+          });
+        }
+      } else {
+        audio.pause();
+      }
+    }
+
     function playIndex(nextIndex, keepPlaying) {
       index = (nextIndex + tracks.length) % tracks.length;
       position = 0;
+      loadTrackSource();
       updateTrack();
-      if (keepPlaying && !playing) setPlaying(true);
-      if (!keepPlaying) updateProgress();
+      if (keepPlaying) setPlaying(true);
+      else updateProgress();
+    }
+
+    var autoplayUnlockBound = false;
+    function bindAutoplayUnlock() {
+      if (autoplayUnlockBound) return;
+      autoplayUnlockBound = true;
+      var unlock = function () {
+        document.removeEventListener("pointerdown", unlock, true);
+        document.removeEventListener("keydown", unlock, true);
+        autoplayUnlockBound = false;
+        if (!muted) {
+          audio.muted = false;
+          paintVolume();
+        }
+      };
+      document.addEventListener("pointerdown", unlock, true);
+      document.addEventListener("keydown", unlock, true);
+    }
+
+    function startAutoplay() {
+      var attempt = audio.play();
+      if (!attempt || !attempt.catch) {
+        if (audio.muted) bindAutoplayUnlock();
+        return;
+      }
+      attempt.catch(function () {
+        /* Sound-on autoplay was blocked; start muted and unmute on first interaction. */
+        audio.muted = true;
+        var retry = audio.play();
+        if (retry && retry.catch) {
+          retry.catch(function () {
+            playing = false;
+            paintPlaying();
+          });
+        }
+        bindAutoplayUnlock();
+      });
     }
 
     function nextTrack(keepPlaying) {
@@ -625,33 +706,50 @@
       }
     }
 
-    /* playback clock (silent demo) */
-    setInterval(function () {
-      if (!playing) return;
-      position += 1;
-      var track = tracks[index];
-      if (position >= track.seconds) {
-        if (repeat === "one") {
-          position = 0;
-          updateProgress();
-        } else if (repeat === "all" || shuffle) {
-          nextTrack(true);
-        } else {
-          position = track.seconds;
-          updateProgress();
-          setPlaying(false);
-        }
+    /* real audio playback wiring */
+    audio.addEventListener("play", function () {
+      playing = true;
+      paintPlaying();
+    });
+    audio.addEventListener("pause", function () {
+      playing = false;
+      paintPlaying();
+    });
+    audio.addEventListener("timeupdate", function () {
+      if (audioIndex !== index) return;
+      position = audio.currentTime;
+      updateProgress();
+    });
+    audio.addEventListener("loadedmetadata", function () {
+      if (audioIndex !== index) return;
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        tracks[index].seconds = audio.duration;
+        updateProgress();
+      }
+    });
+    audio.addEventListener("ended", function () {
+      if (index >= tracks.length - 1) {
+        position = tracks[index].seconds;
+        updateProgress();
+        playing = false;
+        paintPlaying();
         return;
       }
-      updateProgress();
-      if (!playing) return;
-      byId("mwMiniState").textContent = "Playing \u00b7 " + track.artist;
-    }, 1000);
+      playIndex(index + 1, true);
+    });
+    audio.addEventListener("error", function () {
+      duration.textContent = "--:--";
+    });
 
     /* transport */
     playBtn.addEventListener("click", function () { setPlaying(!playing); });
     prevBtn.addEventListener("click", function () {
-      if (position > 4) { position = 0; updateProgress(); return; }
+      if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+        position = 0;
+        updateProgress();
+        return;
+      }
       playIndex(index - 1, playing);
     });
     nextBtn.addEventListener("click", function () { nextTrack(playing); });
@@ -661,13 +759,13 @@
       var rect = seek.getBoundingClientRect();
       if (rect.width <= 0) return;
       var ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      position = ratio * tracks[index].seconds;
-      updateProgress();
+      var total = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[index].seconds;
+      seekToPosition(ratio * total);
     }
     seek.addEventListener("pointerdown", function (event) {
       if (event.button !== 0) return;
       seekPointer = true;
-      seek.setPointerCapture(event.pointerId);
+      try { seek.setPointerCapture(event.pointerId); } catch (error) {}
       seekFromEvent(event);
     });
     seek.addEventListener("pointermove", function (event) { if (seekPointer) seekFromEvent(event); });
@@ -675,18 +773,18 @@
       if (!seekPointer) return;
       seekPointer = false;
       seekFromEvent(event);
-      if (seek.hasPointerCapture(event.pointerId)) seek.releasePointerCapture(event.pointerId);
+      try { if (seek.hasPointerCapture(event.pointerId)) seek.releasePointerCapture(event.pointerId); } catch (error) {}
     });
     seek.addEventListener("keydown", function (event) {
       var step = event.shiftKey ? 30 : 5;
-      if (event.key === "ArrowRight" || event.key === "ArrowUp") { position += step; }
-      else if (event.key === "ArrowLeft" || event.key === "ArrowDown") { position -= step; }
-      else if (event.key === "Home") { position = 0; }
-      else if (event.key === "End") { position = tracks[index].seconds; }
+      var next = audio.currentTime || position;
+      if (event.key === "ArrowRight" || event.key === "ArrowUp") { next += step; }
+      else if (event.key === "ArrowLeft" || event.key === "ArrowDown") { next -= step; }
+      else if (event.key === "Home") { next = 0; }
+      else if (event.key === "End") { next = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[index].seconds; }
       else { return; }
       event.preventDefault();
-      position = Math.max(0, Math.min(tracks[index].seconds, position));
-      updateProgress();
+      seekToPosition(next);
     });
 
     /* favorites + playlists */
@@ -705,6 +803,9 @@
     function paintVolume() {
       var value = muted ? 0 : volume;
       volumeBar.style.setProperty("--vol", value + "%");
+      if (volumeValue) volumeValue.textContent = String(volume);
+      audio.volume = volume / 100;
+      audio.muted = muted;
       muteBtn.classList.toggle("is-muted", muted);
       muteBtn.title = muted ? "Unmute" : "Mute";
       muteBtn.setAttribute("aria-label", muteBtn.title);
@@ -905,15 +1006,25 @@
       if (playing) paintVisualizer(performance.now());
     });
 
+    /* only transport + volume controls are interactive on the landing page */
+    function makeHeroControlsInert() {
+      var keep = { mwPlay: true, mwPrev: true, mwNext: true, mwMute: true, mwVolume: true, mwSeek: true };
+      var nodes = shell.querySelectorAll("button, input, [role='slider'], #mwArtworkWrap");
+      Array.prototype.forEach.call(nodes, function (node) {
+        if (keep[node.id]) return;
+        node.classList.add("mw-inert");
+        node.setAttribute("aria-disabled", "true");
+        node.setAttribute("tabindex", "-1");
+      });
+    }
+
     /* initial state */
     paintVolume();
     syncOptions();
     updateTrack();
-    if (!reduceMotion.matches) {
-      setPlaying(true);
-    } else {
-      setPlaying(false);
-    }
+    paintPlaying();
+    makeHeroControlsInert();
+    startAutoplay();
   }
 
   /* ---------- gentle pointer tilt on the mock window ---------- */

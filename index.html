@@ -97,7 +97,8 @@
                 <div class="mw-artwork-wrap" id="mwArtworkWrap">
                   <div class="mw-glow"></div>
                   <div class="mw-artwork">
-                    <div class="mw-cover"><span class="mw-glyph">&#9835;</span></div>
+                    <img class="mw-cover-art" id="mwCoverArt" src="assets/cover-moonfall.jpg" alt="One More Time album artwork" draggable="false">
+                    <span class="mw-glyph" aria-hidden="true">&#9835;</span>
                     <canvas class="mw-visualizer" id="mwVisualizer" aria-hidden="true"></canvas>
                     <button class="mw-mode" id="mwMode" type="button" title="Switch to mini player" aria-label="Switch to mini player">
                       <svg class="mw-shrink" viewBox="0 0 24 24"><path d="M8 3v5H3M16 21v-5h5M8 8 3 3M16 16l5 5"/></svg>
@@ -109,10 +110,10 @@
                 <div class="mw-track">
                   <div class="mw-track-copy">
                     <div class="mw-title-row">
-                      <h1 id="mwTitle">Glass Horizon</h1>
+                      <h1 id="mwTitle">One More Time</h1>
                       <button class="mw-fav mw-fav-mini" id="mwFavMini" type="button" title="Add to favorites" aria-label="Add to favorites" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></button>
                     </div>
-                    <p id="mwArtist">Liquid State &#183; Nocturne</p>
+                    <p id="mwArtist">Luka Kloser &#183; Moonfall</p>
                   </div>
                   <div class="mw-track-actions">
                     <button class="mw-fav" id="mwFav" type="button" title="Add to favorites" aria-label="Add to favorites" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></button>
@@ -121,10 +122,10 @@
                 </div>
 
                 <div class="mw-progress">
-                  <div class="mw-seek" id="mwSeek" role="slider" tabindex="0" aria-label="Seek through song" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="316" aria-valuetext="1:12 of 3:48" style="--progress:31.6%">
+                  <div class="mw-seek" id="mwSeek" role="slider" tabindex="0" aria-label="Seek through song" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0:00 of 2:57" style="--progress:0%">
                     <div class="mw-seek-rail"><span class="mw-seek-fill"></span><span class="mw-seek-thumb"></span></div>
                   </div>
-                  <div class="mw-times"><span id="mwCurrent">1:12</span><span id="mwDuration">3:48</span></div>
+                  <div class="mw-times"><span id="mwCurrent">0:00</span><span id="mwDuration">2:57</span></div>
                 </div>
 
                 <div class="mw-transport">
@@ -180,7 +181,7 @@
                   </div>
                   <button class="mw-nowbar" id="mwNowbar" type="button" aria-label="Open player">
                     <span class="mw-now-art">&#9835;</span>
-                    <span class="mw-now-copy"><strong id="mwNowTitle">Glass Horizon</strong><small id="mwNowArtist">Liquid State</small></span>
+                    <span class="mw-now-copy"><strong id="mwNowTitle">One More Time</strong><small id="mwNowArtist">Luka Kloser</small></span>
                     <span class="mw-now-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
                   </button>
                 </div>
@@ -188,11 +189,12 @@
 
               <button class="mw-minibar" id="mwMinibar" type="button" aria-label="Restore MyMusic">
                 <span class="mw-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
-                <span class="mw-minibar-copy"><strong id="mwMiniTitle">Glass Horizon</strong><small id="mwMiniState">Playing &#183; Liquid State</small></span>
+                <span class="mw-minibar-copy"><strong id="mwMiniTitle">One More Time</strong><small id="mwMiniState">Playing &#183; Luka Kloser</small></span>
                 <span class="mw-minibar-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
               </button>
 
               <div class="mw-toast" id="mwToast" role="status" aria-live="polite"></div>
+              <audio class="mw-audio" id="mwAudio" preload="metadata" hidden></audio>
             </div>
 
             <button class="mw-reopen" id="mwReopen" type="button">
