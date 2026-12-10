@@ -43,10 +43,19 @@
 
   /* ---------- keep the displayed version in sync with the latest release ---------- */
   var versionCacheKey = "myplayer-latest-release";
-  var versionCacheMs = 60 * 60 * 1000;
+
+  function versionNodes() {
+    return Array.prototype.slice.call(document.querySelectorAll("[data-app-version]"));
+  }
+
+  function parseVersion(value) {
+    var match = /^(\d+)\.(\d+)\.(\d+)$/.exec(value || "");
+    return match ? [Number(match[1]), Number(match[2]), Number(match[3])] : null;
+  }
 
   function paintVersion(version) {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-app-version]"), function (node) {
+    if (!parseVersion(version)) return;
+    versionNodes().forEach(function (node) {
       node.textContent = version;
     });
   }
@@ -54,33 +63,36 @@
   function readVersionCache() {
     try {
       var cached = JSON.parse(window.localStorage.getItem(versionCacheKey) || "null");
-      if (!cached || typeof cached.version !== "string") return null;
-      return cached;
+      return cached && typeof cached.version === "string" ? cached : null;
     } catch (error) {
       return null;
     }
   }
 
   function syncAppVersion() {
+    // No version is written into the page. The last known value is cached only so the
+    // first paint is instant and offline viewers still see something; every load
+    // revalidates against the latest GitHub release.
     var cached = readVersionCache();
-    if (cached && /^\d+\.\d+\.\d+$/.test(cached.version)) paintVersion(cached.version);
-    if (cached && Date.now() - Number(cached.savedAt) < versionCacheMs) return;
+    if (cached) paintVersion(cached.version);
     if (typeof window.fetch !== "function") return;
 
     window.fetch("https://api.github.com/repos/Master-112005/MyPlayer/releases/latest", {
+      cache: "no-store",
+      credentials: "omit",
       headers: { Accept: "application/vnd.github+json" }
     }).then(function (response) {
       if (!response.ok) throw new Error("GitHub API request failed: " + response.status);
       return response.json();
     }).then(function (release) {
       var version = release && typeof release.tag_name === "string" ? release.tag_name.replace(/^v/i, "") : "";
-      if (!/^\d+\.\d+\.\d+$/.test(version)) return;
+      if (!parseVersion(version)) return;
       paintVersion(version);
       try {
         window.localStorage.setItem(versionCacheKey, JSON.stringify({ version: version, savedAt: Date.now() }));
       } catch (error) {}
     }).catch(function () {
-      /* Offline or rate-limited: keep the cached or built-in version. */
+      /* Offline or rate-limited: keep the cached version or the placeholder. */
     });
   }
 
