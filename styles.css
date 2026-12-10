@@ -3462,7 +3462,32 @@ html.js [data-reveal].is-visible {
 }
 .mw-home[hidden] { display: none; }
 @keyframes mw-fade { from { opacity: 0; } to { opacity: 1; } }
+.mw-home-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .mw-home-head h2 { margin: 3px 0 0; font-size: 25px; font-weight: 650; letter-spacing: -.6px; }
+.mw-home-close { width: 30px; height: 30px; flex: none; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; background: rgba(255,255,255,.06); color: rgba(255,255,255,.76); transition: background .18s, border-color .18s, color .18s; }
+.mw-home-close:hover { border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.14); color: #fff; }
+.mw-home-close svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mw-home { gap: 10px; padding: 22px 18px 14px; }
+.mw-home-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3px; margin: 0 -4px; padding: 2px 4px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.mw-home-list::-webkit-scrollbar { display: none; }
+.mw-home-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 6px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; transition: background .16s, border-color .16s; }
+.mw-home-item:hover { background: rgba(255,255,255,.075); }
+.mw-home-item.is-current { border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.07); }
+.mw-home-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; }
+.mw-home-art { width: 38px; height: 38px; flex: none; object-fit: cover; border: 1px solid rgba(255,255,255,.16); border-radius: 9px; background: linear-gradient(140deg, #5a5a5a, #303030); }
+.mw-home-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mw-home-copy strong, .mw-home-copy small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mw-home-copy strong { font-size: 10.5px; font-weight: 600; }
+.mw-home-copy small { color: var(--muted); font-size: 8.5px; }
+.mw-home-time { flex: none; color: var(--faint); font-size: 8.5px; font-variant-numeric: tabular-nums; }
+.mw-home-fav { width: 28px; height: 28px; flex: none; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 50%; color: rgba(255,255,255,.42); transition: color .16s, background .16s, border-color .16s; }
+.mw-home-fav:hover { color: rgba(255,255,255,.86); background: rgba(255,255,255,.08); }
+.mw-home-fav.is-on { color: #ff375f; background: rgba(255,55,95,.12); border-color: rgba(255,55,95,.24); }
+.mw-home-fav svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
+.mw-home-fav.is-on svg { fill: currentColor; }
+.mw-home-empty { flex: 1; min-height: 120px; display: grid; place-items: center; padding: 18px; color: var(--muted); font-size: 9.5px; line-height: 1.5; text-align: center; }
+.mw-card.is-active { border-color: rgba(255,255,255,.34) !important; background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.055)); }
+.mw-now-art { object-fit: cover; padding: 0; }
 .mw-search { display: flex; align-items: center; gap: 7px; height: 36px; flex: none; padding: 0 11px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 18px; background: rgba(255, 255, 255, .065); }
 .mw-search svg { width: 13px; height: 13px; flex: none; fill: none; stroke: rgba(255, 255, 255, .67); stroke-width: 1.7; stroke-linecap: round; }
 .mw-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: inherit; font-size: 10px; }
@@ -3541,8 +3566,10 @@ html.js [data-reveal].is-visible {
 .mw-shell.is-mini .mw-artwork { border-radius: 14px; }
 .mw-shell.is-mini .mw-cover { width: 31px; height: 31px; }
 .mw-shell.is-mini .mw-glyph { font-size: 21px; }
-.mw-shell.is-mini .mw-visualizer,
-.mw-shell.is-mini .mw-mode { display: none; }
+.mw-shell.is-mini .mw-visualizer { display: none; }
+.mw-shell.is-mini .mw-mode { display: grid; top: 4px; right: 4px; width: 22px; height: 22px; }
+.mw-shell.is-mini .mw-mode .mw-shrink { display: none; }
+.mw-shell.is-mini .mw-mode .mw-expand { display: block; }
 .mw-shell.is-mini .mw-track { grid-column: 2; grid-row: 1; align-self: end; min-height: 0; gap: 0; margin: 0 0 2px; }
 .mw-shell.is-mini .mw-shell .mw-title-row h1,
 .mw-shell.is-mini .mw-title-row h1 { max-width: 100%; font-size: 12px; letter-spacing: -.12px; }
@@ -3560,6 +3587,9 @@ html.js [data-reveal].is-visible {
 .mw-shell.is-mini .mw-play { width: 37px; height: 37px; }
 .mw-shell.is-mini .mw-play svg { width: 16px; height: 16px; }
 .mw-shell.is-mini .mw-artwork-wrap:hover { transform: scale(1.035); }
+.mw-shell.is-mini .mw-topbar { width: 43px; padding: 0; top: 3px; right: 3px; }
+.mw-shell.is-mini #mwMinimize { display: none; }
+.mw-shell.is-mini .mw-close { width: 23px; height: 23px; background: rgba(255,255,255,.07); }
 
 /* minimized to taskbar */
 .mw-shell.is-minimized { height: 104px; }
@@ -3617,4 +3647,84 @@ html.js [data-reveal].is-visible {
 @media (prefers-reduced-motion: reduce) {
   .mw-shell, .mw-queue, .mw-home, .mw-toast { animation: none; transition: none; }
   .mw-queue-bars i { animation: none; }
+}
+
+/* ============================================================
+   Welcome overlay — a small glass note that steps aside after 5s
+   ============================================================ */
+
+.welcome-overlay {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(3, 3, 3, .48);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s var(--ease), visibility .5s;
+}
+.welcome-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.welcome-overlay[hidden] { display: none; }
+
+.welcome-card {
+  position: relative;
+  width: min(380px, 100%);
+  padding: 30px 58px 30px 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 24px;
+  background: linear-gradient(150deg, rgba(46, 46, 46, .98), rgba(16, 16, 16, .995) 62%, rgba(23, 23, 23, .99));
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .18);
+  animation: welcome-in .42s var(--ease) both;
+}
+.welcome-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 82% 4%, rgba(255, 255, 255, .18), transparent 38%),
+    linear-gradient(125deg, rgba(255, 255, 255, .08), transparent 34%, rgba(255, 255, 255, .03) 68%, transparent);
+}
+.welcome-card > * { position: relative; z-index: 1; }
+@keyframes welcome-in {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.welcome-close {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  right: 13px;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .15) !important;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .055);
+  color: rgba(255, 255, 255, .7);
+  cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.welcome-close:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .34) !important; color: #fff; }
+.welcome-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.welcome-card p { margin: 0; color: rgba(255, 255, 255, .88); font-size: 15px; line-height: 1.55; letter-spacing: -.01em; }
+
+@media (max-width: 480px) {
+  .welcome-card { padding: 26px 52px 26px 22px; border-radius: 22px; }
+  .welcome-card p { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-overlay, .welcome-card { animation: none; transition: none; }
 }

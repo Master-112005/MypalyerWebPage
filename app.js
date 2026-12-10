@@ -13,6 +13,34 @@
   updateNav();
   window.addEventListener("scroll", updateNav, { passive: true });
 
+  /* ---------- welcome overlay ---------- */
+  var welcomeOverlay = document.getElementById("welcomeOverlay");
+  var welcomeTimer = 0;
+
+  function setWelcomeHint(text) {
+    var hint = document.getElementById("welcomeHint");
+    if (hint) hint.textContent = text;
+  }
+
+  function dismissWelcome() {
+    if (!welcomeOverlay || welcomeOverlay.hidden) return;
+    if (welcomeTimer) clearTimeout(welcomeTimer);
+    welcomeOverlay.classList.add("is-hidden");
+    setTimeout(function () { welcomeOverlay.hidden = true; }, 520);
+  }
+
+  if (welcomeOverlay) {
+    welcomeTimer = setTimeout(dismissWelcome, 5000);
+    var welcomeClose = document.getElementById("welcomeClose");
+    if (welcomeClose) welcomeClose.addEventListener("click", dismissWelcome);
+    welcomeOverlay.addEventListener("click", function (event) {
+      if (event.target === welcomeOverlay) dismissWelcome();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !welcomeOverlay.hidden) dismissWelcome();
+    });
+  }
+
   /* ---------- reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
 
@@ -467,6 +495,15 @@
     var queueList = byId("mwQueueList");
     var queueClose = byId("mwQueueClose");
     var homePanel = byId("mwHomePanel");
+    var homeList = byId("mwHomeList");
+    var homeClose = byId("mwHomeClose");
+    var homeSearchInput = byId("mwSearchInput");
+    var allSongsCard = byId("mwAllSongs");
+    var favoritesCard = byId("mwFavoritesCard");
+    var allCount = byId("mwAllCount");
+    var favCount = byId("mwFavCount");
+    var trackCount = byId("mwTrackCount");
+    var nowArt = byId("mwNowArt");
     var toastEl = byId("mwToast");
     var visualizer = byId("mwVisualizer");
     var artworkWrap = byId("mwArtworkWrap");
@@ -487,17 +524,30 @@
     var playing = false;
     var volume = 75;
     var muted = false;
+    var autoMuted = false;
     var shuffle = false;
     var repeat = "off";
     var audioIndex = 0;
     var audio = byId("mwAudio");
-    audio.preload = "metadata";
+    audio.preload = "auto";
     audio.volume = volume / 100;
     audio.src = encodeURI(tracks[0].file);
     audio.load();
     var favorites = {};
+    try {
+      var storedFavorites = window.localStorage.getItem("myplayer-demo-favorites");
+      if (storedFavorites) {
+        var parsedFavorites = JSON.parse(storedFavorites);
+        if (parsedFavorites && typeof parsedFavorites === "object") favorites = parsedFavorites;
+      }
+    } catch (error) {}
+    function saveFavorites() {
+      try { window.localStorage.setItem("myplayer-demo-favorites", JSON.stringify(favorites)); } catch (error) {}
+    }
     var toastTimer = 0;
     var seekPointer = false;
+    var homeFilter = "all";
+    var homeQuery = "";
 
     function formatTime(total) {
       total = Math.max(0, Math.round(total));
@@ -545,6 +595,11 @@
       byId("mwNowArtist").textContent = track.artist;
       byId("mwMiniTitle").textContent = track.title;
       byId("mwMiniState").textContent = (playing ? "Playing" : "Paused") + " \u00b7 " + track.artist;
+      if (nowArt) {
+        nowArt.src = encodeURI(track.cover);
+        nowArt.alt = "";
+      }
+      if (trackCount) trackCount.textContent = tracks.length + " SONGS";
       var on = Boolean(favorites[index]);
       favBtns.forEach(function (btn) {
         btn.classList.toggle("is-on", on);
@@ -552,6 +607,7 @@
         btn.title = on ? "Remove from favorites" : "Add to favorites";
         btn.setAttribute("aria-label", btn.title);
       });
+      renderHomeList();
     }
 
     function paintPlaying() {
@@ -601,9 +657,13 @@
         document.removeEventListener("pointerdown", unlock, true);
         document.removeEventListener("keydown", unlock, true);
         autoplayUnlockBound = false;
-        if (!muted) {
-          audio.muted = false;
+        if (autoMuted) {
+          autoMuted = false;
           paintVolume();
+        }
+        if (audio.paused) {
+          var retry = audio.play();
+          if (retry && retry.catch) retry.catch(function () {});
         }
       };
       document.addEventListener("pointerdown", unlock, true);
@@ -611,19 +671,24 @@
     }
 
     function startAutoplay() {
+      bindAutoplayUnlock();
       var attempt = audio.play();
       if (!attempt || !attempt.catch) {
         if (audio.muted) bindAutoplayUnlock();
         return;
       }
       attempt.catch(function () {
+        if (!audio.paused) return;
         /* Sound-on autoplay was blocked; start muted and unmute on first interaction. */
-        audio.muted = true;
+        autoMuted = true;
+        paintVolume();
+        setWelcomeHint("Autoplay started quietly. Click anywhere and the sound comes on.");
         var retry = audio.play();
         if (retry && retry.catch) {
           retry.catch(function () {
             playing = false;
             paintPlaying();
+            toast("Click anywhere to start the music");
           });
         }
         bindAutoplayUnlock();
@@ -663,10 +728,11 @@
       var rect = canvas.getBoundingClientRect();
       var width = rect.width;
       var height = rect.height;
+      if (width < 40 || height <= 0) return;
       context.clearRect(0, 0, width, height);
       var bars = 34;
       var gap = 2;
-      var barWidth = (width - gap * (bars - 1)) / bars;
+      var barWidth = Math.max(1, (width - gap * (bars - 1)) / bars);
       var seconds = time / 1000;
       context.fillStyle = "rgba(255, 255, 255, .92)";
       for (var i = 0; i < bars; i++) {
@@ -676,9 +742,10 @@
         var barHeight = Math.max(3, value * height * .9);
         var x = i * (barWidth + gap);
         var y = (height - barHeight) / 2;
+        var radius = Math.max(0, Math.min(barWidth / 2, barHeight / 2));
         if (context.roundRect) {
           context.beginPath();
-          context.roundRect(x, y, barWidth, barHeight, barWidth / 2);
+          context.roundRect(x, y, barWidth, barHeight, radius);
           context.fill();
         } else {
           context.fillRect(x, y, barWidth, barHeight);
@@ -787,13 +854,16 @@
       seekToPosition(next);
     });
 
-    /* favorites + playlists */
+    /* favorites */
+    function applyFavorite(trackIndex) {
+      favorites[trackIndex] = !favorites[trackIndex];
+      if (!favorites[trackIndex]) delete favorites[trackIndex];
+      saveFavorites();
+      updateTrack();
+      toast(favorites[trackIndex] ? "Added \u201c" + tracks[trackIndex].title + "\u201d to favorites" : "Removed from favorites");
+    }
     favBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        favorites[index] = !favorites[index];
-        updateTrack();
-        toast(favorites[index] ? "Added \u201c" + tracks[index].title + "\u201d to favorites" : "Removed from favorites");
-      });
+      btn.addEventListener("click", function () { applyFavorite(index); });
     });
     addBtn.addEventListener("click", function () {
       toast("Added \u201c" + tracks[index].title + "\u201d to your playlist");
@@ -805,18 +875,26 @@
       volumeBar.style.setProperty("--vol", value + "%");
       if (volumeValue) volumeValue.textContent = String(volume);
       audio.volume = volume / 100;
-      audio.muted = muted;
-      muteBtn.classList.toggle("is-muted", muted);
-      muteBtn.title = muted ? "Unmute" : "Mute";
+      audio.muted = muted || autoMuted;
+      muteBtn.classList.toggle("is-muted", muted || autoMuted);
+      muteBtn.title = (muted || autoMuted) ? "Unmute" : "Mute";
       muteBtn.setAttribute("aria-label", muteBtn.title);
     }
     volumeBar.addEventListener("input", function () {
       volume = Number(volumeBar.value);
-      if (volume > 0) muted = false;
+      if (volume > 0) {
+        muted = false;
+        autoMuted = false;
+      }
       paintVolume();
     });
     muteBtn.addEventListener("click", function () {
-      muted = !muted;
+      if (autoMuted) {
+        autoMuted = false;
+        muted = false;
+      } else {
+        muted = !muted;
+      }
       paintVolume();
       toast(muted ? "Muted" : "Volume " + volume + "%");
     });
@@ -912,33 +990,139 @@
     });
     queueClose.addEventListener("click", function () { toggleQueue(false); });
 
+    /* home library */
+    function favoritesTotal() {
+      var total = 0;
+      Object.keys(favorites).forEach(function (key) { if (favorites[key]) total++; });
+      return total;
+    }
+
+    function filteredHomeTracks() {
+      var items = [];
+      tracks.forEach(function (track, i) {
+        if (homeFilter === "favorites" && !favorites[i]) return;
+        if (homeQuery) {
+          var haystack = (track.title + " " + track.artist + " " + track.album).toLowerCase();
+          if (haystack.indexOf(homeQuery) === -1) return;
+        }
+        items.push({ track: track, index: i });
+      });
+      return items;
+    }
+
+    function renderHomeList() {
+      if (!homeList) return;
+      var scrollTop = homeList.scrollTop;
+      var items = filteredHomeTracks();
+      homeList.textContent = "";
+
+      if (!items.length) {
+        var empty = document.createElement("div");
+        empty.className = "mw-home-empty";
+        empty.textContent = homeFilter === "favorites"
+          ? "No favorites yet. Tap the heart beside any song to keep it here."
+          : "No songs match \u201c" + homeQuery + "\u201d.";
+        homeList.appendChild(empty);
+      } else {
+        items.forEach(function (entry) {
+          var track = entry.track;
+          var i = entry.index;
+          var item = document.createElement("div");
+          item.className = "mw-home-item" + (i === index ? " is-current" : "");
+          item.setAttribute("role", "listitem");
+
+          var open = document.createElement("button");
+          open.type = "button";
+          open.className = "mw-home-open";
+          open.setAttribute("aria-label", "Play " + track.title + " by " + track.artist);
+
+          var art = document.createElement("img");
+          art.className = "mw-home-art";
+          art.src = encodeURI(track.cover);
+          art.alt = "";
+          art.draggable = false;
+          art.addEventListener("error", function () { art.style.visibility = "hidden"; });
+
+          var copy = document.createElement("span");
+          copy.className = "mw-home-copy";
+          var strong = document.createElement("strong");
+          strong.textContent = track.title;
+          var small = document.createElement("small");
+          small.textContent = track.artist + " \u00b7 " + track.album;
+          copy.appendChild(strong);
+          copy.appendChild(small);
+
+          var time = document.createElement("span");
+          time.className = "mw-home-time";
+          time.textContent = formatTime(track.seconds);
+
+          open.appendChild(art);
+          open.appendChild(copy);
+          open.appendChild(time);
+          open.addEventListener("click", function () {
+            playIndex(i, true);
+            hideHome();
+          });
+
+          var fav = document.createElement("button");
+          fav.type = "button";
+          fav.className = "mw-home-fav" + (favorites[i] ? " is-on" : "");
+          fav.setAttribute("aria-pressed", String(Boolean(favorites[i])));
+          fav.setAttribute("aria-label", favorites[i] ? "Remove " + track.title + " from favorites" : "Add " + track.title + " to favorites");
+          fav.title = fav.getAttribute("aria-label");
+          fav.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z\"/></svg>";
+          fav.addEventListener("click", function (event) {
+            event.stopPropagation();
+            applyFavorite(i);
+          });
+
+          item.appendChild(open);
+          item.appendChild(fav);
+          homeList.appendChild(item);
+        });
+      }
+
+      var total = favoritesTotal();
+      if (allCount) allCount.textContent = tracks.length + (tracks.length === 1 ? " song" : " songs");
+      if (favCount) favCount.textContent = total + (total === 1 ? " song" : " songs");
+      if (trackCount) trackCount.textContent = tracks.length + " SONGS";
+      if (allSongsCard) {
+        allSongsCard.classList.toggle("is-active", homeFilter === "all");
+        allSongsCard.setAttribute("aria-pressed", String(homeFilter === "all"));
+      }
+      if (favoritesCard) {
+        favoritesCard.classList.toggle("is-active", homeFilter === "favorites");
+        favoritesCard.setAttribute("aria-pressed", String(homeFilter === "favorites"));
+      }
+      homeList.scrollTop = scrollTop;
+    }
+
+    function setHomeFilter(filter) {
+      homeFilter = filter;
+      renderHomeList();
+    }
+
     /* home view */
     function showHome(focusSearch) {
       homePanel.hidden = false;
+      renderHomeList();
       toggleQueue(false);
       toggleOptions(false);
       if (focusSearch) {
-        setTimeout(function () { byId("mwSearchInput").focus(); }, 30);
+        setTimeout(function () { homeSearchInput.focus(); }, 30);
       }
     }
     function hideHome() { homePanel.hidden = true; }
     byId("mwBack").addEventListener("click", function () { showHome(false); });
     byId("mwHome").addEventListener("click", function () { showHome(false); });
     byId("mwSearch").addEventListener("click", function () { showHome(true); });
+    homeClose.addEventListener("click", hideHome);
     byId("mwNowbar").addEventListener("click", hideHome);
-    byId("mwAllSongs").addEventListener("click", function () { hideHome(); toast("Showing all 24 songs"); });
-    byId("mwFavoritesCard").addEventListener("click", function () { hideHome(); toast("Favorites \u00b7 6 songs"); });
-    Array.prototype.forEach.call(document.querySelectorAll(".mw-playlist"), function (btn) {
-      btn.addEventListener("click", function () {
-        hideHome();
-        toast("Playing playlist \u201c" + btn.querySelector("span").textContent + "\u201d");
-      });
-    });
-    byId("mwSearchInput").addEventListener("keydown", function (event) {
-      if (event.key !== "Enter") return;
-      event.preventDefault();
-      var value = event.target.value.trim();
-      if (value) toast("Searching your library for \u201c" + value + "\u201d");
+    allSongsCard.addEventListener("click", function () { setHomeFilter("all"); });
+    favoritesCard.addEventListener("click", function () { setHomeFilter("favorites"); });
+    homeSearchInput.addEventListener("input", function () {
+      homeQuery = homeSearchInput.value.trim().toLowerCase();
+      renderHomeList();
     });
 
     /* top bar window controls */
@@ -947,7 +1131,8 @@
       refreshBtn.classList.remove("mw-spin");
       void refreshBtn.offsetWidth;
       refreshBtn.classList.add("mw-spin");
-      toast("Library refreshed \u00b7 24 songs");
+      updateTrack();
+      toast("Library refreshed \u00b7 " + tracks.length + " songs");
     });
     byId("mwMinimize").addEventListener("click", function () {
       shell.classList.remove("is-mini");
@@ -965,8 +1150,8 @@
     });
 
     /* mini player */
-    function setMini(mini) {
-      if (mini && window.innerWidth < 620) {
+    function setMini(mini, force) {
+      if (mini && !force && window.innerWidth < 620) {
         toast("Mini player needs a wider window");
         return;
       }
@@ -1001,17 +1186,23 @@
     });
 
     window.addEventListener("resize", function () {
+      if (shell.classList.contains("is-mini") && window.innerWidth < 620) setMini(false, true);
       if (!context) return;
       sizeCanvas();
       if (playing) paintVisualizer(performance.now());
     });
 
-    /* only transport + volume controls are interactive on the landing page */
+    /* only the working parts of the player are interactive on the landing page */
     function makeHeroControlsInert() {
-      var keep = { mwPlay: true, mwPrev: true, mwNext: true, mwMute: true, mwVolume: true, mwSeek: true };
+      var keep = {
+        mwPlay: true, mwPrev: true, mwNext: true, mwMute: true, mwVolume: true, mwSeek: true,
+        mwFav: true, mwFavMini: true, mwMode: true, mwArtworkWrap: true,
+        mwHome: true, mwBack: true, mwSearch: true, mwRefresh: true
+      };
       var nodes = shell.querySelectorAll("button, input, [role='slider'], #mwArtworkWrap");
       Array.prototype.forEach.call(nodes, function (node) {
         if (keep[node.id]) return;
+        if (node.closest(".mw-home")) return;
         node.classList.add("mw-inert");
         node.setAttribute("aria-disabled", "true");
         node.setAttribute("tabindex", "-1");

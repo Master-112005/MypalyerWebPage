@@ -16,7 +16,7 @@ No build step, framework or dependencies — plain HTML, CSS and JavaScript.
 
 - `index.html` — page content: hero, apps, features, app previews, FAQ and download.
 - `styles.css` — the liquid-glass design system (shared tokens, mock windows, responsive rules, reduced-motion support).
-- `app.js` — sticky nav, scroll reveals, accessible tabs, the interactive hero player, and the MyCinema player / MyPhotos viewer previews.
+- `app.js` — sticky nav, scroll reveals, accessible tabs, the welcome overlay, the interactive hero player (autoplay, home library, favorites and mini player), and the MyCinema player / MyPhotos viewer previews.
 - `assets/` — optimized app icons, the four hero demo tracks and their extracted cover art (derived from `../MyPlayer/assets`).
 
 ## Links

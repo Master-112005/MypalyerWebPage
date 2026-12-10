@@ -92,7 +92,7 @@
               </header>
 
               <section class="mw-content">
-                <div class="mw-eyebrow"><span id="mwLibraryLabel">LIBRARY</span><span id="mwTrackCount">24 SONGS</span></div>
+                <div class="mw-eyebrow"><span id="mwLibraryLabel">LIBRARY</span><span id="mwTrackCount">4 SONGS</span></div>
 
                 <div class="mw-artwork-wrap" id="mwArtworkWrap">
                   <div class="mw-glow"></div>
@@ -166,21 +166,21 @@
                 </div>
 
                 <div class="mw-home" id="mwHomePanel" hidden>
-                  <div class="mw-home-head"><span class="mw-kicker">YOUR MUSIC</span><h2>Home</h2></div>
+                  <div class="mw-home-head">
+                    <div><span class="mw-kicker">YOUR MUSIC</span><h2>Home</h2></div>
+                    <button class="mw-home-close" id="mwHomeClose" type="button" title="Back to player" aria-label="Back to player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                  </div>
                   <label class="mw-search">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg>
                     <input id="mwSearchInput" type="search" placeholder="Search songs, artists, albums" aria-label="Search songs, artists, albums">
                   </label>
                   <div class="mw-cards">
-                    <button class="mw-card" id="mwAllSongs" type="button"><span class="mw-card-icon">&#9835;</span><strong>All Songs</strong><small>24 songs</small></button>
-                    <button class="mw-card" id="mwFavoritesCard" type="button"><span class="mw-card-icon mw-heart"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></span><strong>Favorites</strong><small>6 songs</small></button>
+                    <button class="mw-card is-active" id="mwAllSongs" type="button" aria-pressed="true"><span class="mw-card-icon">&#9835;</span><strong>All Songs</strong><small id="mwAllCount">4 songs</small></button>
+                    <button class="mw-card" id="mwFavoritesCard" type="button" aria-pressed="false"><span class="mw-card-icon mw-heart"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.2-8.8 10.2-8.8 10.2S3.2 13 3.2 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.8 1.4Z"/></svg></span><strong>Favorites</strong><small id="mwFavCount">0 songs</small></button>
                   </div>
-                  <div class="mw-playlists">
-                    <button class="mw-playlist" type="button"><span>Late Night</span><small>12 songs</small></button>
-                    <button class="mw-playlist" type="button"><span>Focus</span><small>8 songs</small></button>
-                  </div>
+                  <div class="mw-home-list" id="mwHomeList" role="list" aria-label="Songs"></div>
                   <button class="mw-nowbar" id="mwNowbar" type="button" aria-label="Open player">
-                    <span class="mw-now-art">&#9835;</span>
+                    <img class="mw-now-art" id="mwNowArt" src="assets/cover-moonfall.jpg" alt="" draggable="false">
                     <span class="mw-now-copy"><strong id="mwNowTitle">One More Time</strong><small id="mwNowArtist">Luka Kloser</small></span>
                     <span class="mw-now-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
                   </button>
@@ -194,7 +194,7 @@
               </button>
 
               <div class="mw-toast" id="mwToast" role="status" aria-live="polite"></div>
-              <audio class="mw-audio" id="mwAudio" preload="metadata" hidden></audio>
+              <audio class="mw-audio" id="mwAudio" preload="auto" hidden></audio>
             </div>
 
             <button class="mw-reopen" id="mwReopen" type="button">
@@ -769,6 +769,13 @@
       <span>Made for Windows. Built with glass.</span>
     </div>
   </footer>
+
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card" role="dialog" aria-modal="false" aria-label="Welcome to MyPlayer">
+      <button class="welcome-close" id="welcomeClose" type="button" title="Dismiss" aria-label="Dismiss welcome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+      <p id="welcomeHint">Feel the app. Try the controls — the player is already running.</p>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
