@@ -41,6 +41,51 @@
     });
   }
 
+  /* ---------- keep the displayed version in sync with the latest release ---------- */
+  var versionCacheKey = "myplayer-latest-release";
+  var versionCacheMs = 60 * 60 * 1000;
+
+  function paintVersion(version) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-app-version]"), function (node) {
+      node.textContent = version;
+    });
+  }
+
+  function readVersionCache() {
+    try {
+      var cached = JSON.parse(window.localStorage.getItem(versionCacheKey) || "null");
+      if (!cached || typeof cached.version !== "string") return null;
+      return cached;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function syncAppVersion() {
+    var cached = readVersionCache();
+    if (cached && /^\d+\.\d+\.\d+$/.test(cached.version)) paintVersion(cached.version);
+    if (cached && Date.now() - Number(cached.savedAt) < versionCacheMs) return;
+    if (typeof window.fetch !== "function") return;
+
+    window.fetch("https://api.github.com/repos/Master-112005/MyPlayer/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" }
+    }).then(function (response) {
+      if (!response.ok) throw new Error("GitHub API request failed: " + response.status);
+      return response.json();
+    }).then(function (release) {
+      var version = release && typeof release.tag_name === "string" ? release.tag_name.replace(/^v/i, "") : "";
+      if (!/^\d+\.\d+\.\d+$/.test(version)) return;
+      paintVersion(version);
+      try {
+        window.localStorage.setItem(versionCacheKey, JSON.stringify({ version: version, savedAt: Date.now() }));
+      } catch (error) {}
+    }).catch(function () {
+      /* Offline or rate-limited: keep the cached or built-in version. */
+    });
+  }
+
+  syncAppVersion();
+
   /* ---------- reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
 
