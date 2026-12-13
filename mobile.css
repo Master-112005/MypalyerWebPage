@@ -550,6 +550,77 @@
 }
 .mp-controls .spacer { flex: 1; }
 
+/* ---------------- landscape player frame ---------------- */
+
+.mp-phone.is-landscape {
+  width: min(560px, 92vw);
+  aspect-ratio: 19.5 / 9;
+  padding: 7px;
+  border-radius: 34px;
+}
+.mp-phone.is-landscape::before { border-radius: 29px; }
+.mp-phone.is-landscape .mp-screen { border-radius: 28px; }
+.mp-phone.is-landscape .mp-island {
+  top: 50%;
+  left: 14px;
+  width: 8px;
+  height: 36px;
+  transform: translateY(-50%);
+}
+.mp-phone.is-landscape .mp-homebar {
+  top: 50%;
+  right: 12px;
+  bottom: auto;
+  left: auto;
+  width: 3px;
+  height: 34%;
+  transform: translateY(-50%);
+}
+.mp-phone.is-landscape .mp-status { display: none; }
+.mp-phone.is-landscape .mp-player-top { top: 13px; padding: 0 18px; gap: 10px; }
+.mp-phone.is-landscape .mp-player-top .mp-icon { width: 24px; height: 24px; }
+.mp-phone.is-landscape .mp-player-top .mp-icon svg { width: 11px; height: 11px; }
+.mp-phone.is-landscape .mp-title-block strong { font-size: 11px; }
+.mp-phone.is-landscape .mp-fastseek {
+  top: 12px;
+  padding: 5px 9px;
+}
+.mp-phone.is-landscape .mp-transport { gap: 28px; }
+.mp-phone.is-landscape .mp-transport-button { width: 32px; height: 32px; }
+.mp-phone.is-landscape .mp-transport-button.main { width: 46px; height: 46px; }
+.mp-phone.is-landscape .mp-transport-button.main svg { width: 17px; height: 17px; }
+.mp-phone.is-landscape .mp-player-bottom { padding: 0 18px 20px; }
+.mp-phone.is-landscape .mp-timeline { font-size: 7px; }
+.mp-phone.is-landscape .mp-controls { margin-top: 9px; gap: 12px; }
+
+@media (max-width: 480px) {
+  .mp-phone.is-landscape .mp-player-top { top: 10px; padding: 0 14px; gap: 8px; }
+  .mp-phone.is-landscape .mp-player-top .mp-icon { width: 22px; height: 22px; }
+  .mp-phone.is-landscape .mp-player-top .mp-icon svg { width: 10px; height: 10px; }
+  .mp-phone.is-landscape .mp-title-block small { font-size: 6px; }
+  .mp-phone.is-landscape .mp-title-block strong { font-size: 10px; }
+  .mp-phone.is-landscape .mp-fastseek { top: 9px; padding: 4px 8px; font-size: 7px; }
+  .mp-phone.is-landscape .mp-fastseek svg { width: 9px; height: 9px; }
+  .mp-phone.is-landscape .mp-fastseek strong { font-size: 8px; }
+  .mp-phone.is-landscape .mp-fastseek small { font-size: 6.5px; }
+  .mp-phone.is-landscape .mp-transport { top: 45%; gap: 18px; }
+  .mp-phone.is-landscape .mp-transport-button { width: 27px; height: 27px; }
+  .mp-phone.is-landscape .mp-transport-button.main { width: 38px; height: 38px; }
+  .mp-phone.is-landscape .mp-player-bottom { padding: 0 14px 12px; }
+  .mp-phone.is-landscape .mp-controls { margin-top: 5px; gap: 9px; }
+  .mp-phone.is-landscape .mp-controls svg { width: 11px; height: 11px; }
+}
+
+
+
+@media (min-width: 481px) {
+  .mp-phone.is-landscape .mp-player-top .mp-icon { width: 26px; height: 26px; }
+  .mp-phone.is-landscape .mp-title-block strong { font-size: 12px; }
+  .mp-phone.is-landscape .mp-title-block small { font-size: 7px; }
+  .mp-phone.is-landscape .mp-timeline { font-size: 7.5px; }
+  .mp-phone.is-landscape .mp-controls svg { width: 13px; height: 13px; }
+}
+
 /* ---------------- settings screen ---------------- */
 
 .mp-settings { padding: 6px 0 0; }
@@ -861,7 +932,7 @@
   color: #161616;
 }
 .mob-showcase-stage .mp-phone { animation: none; }
-.mob-showcase-stage .mp-phone .mp-island { top: 17px; }
+.mob-showcase-stage .mp-phone:not(.is-landscape) .mp-island { top: 17px; }
 
 /* ---------------- gestures ---------------- */
 

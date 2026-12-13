@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MyCinema Mobile is the Android version of MyPlayer's cinema app: folder shelves, a glass player, hold-to-scrub at 2×, subtitles and local-only playback.">
+  <meta name="description" content="MyCinema Mobile is the Android version of MyPlayer's cinema app: folder shelves, a glass player, YouTube-style hold-to-play at 2×, subtitles and local-only playback.">
   <meta name="theme-color" content="#070707">
   <meta name="color-scheme" content="dark">
   <title>MyCinema Mobile — your local cinema on Android</title>
@@ -92,7 +92,7 @@
 
                 <div class="mp-update" aria-hidden="true">
                   <span class="mp-update-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
-                  <span class="mp-update-copy"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+                  <span class="mp-update-copy"><strong>Update available</strong><small>MyCinema 1.1.0 is ready</small></span>
                   <span class="mp-update-action">Update</span>
                 </div>
 
@@ -216,7 +216,7 @@
       <div class="section-head" data-reveal>
         <span class="kicker">What's inside</span>
         <h2>The desktop library,<br>without the desk.</h2>
-        <p>Everything that makes MyCinema feel like MyCinema is here — shelves, resume, subtitles and the hold-to-scrub gesture — sized for one thumb.</p>
+        <p>Everything that makes MyCinema feel like MyCinema is here — shelves, resume, subtitles and the hold-for-2× gesture — sized for one thumb.</p>
       </div>
 
       <div class="bento">
@@ -229,8 +229,8 @@
 
         <article class="bento-card" data-reveal data-reveal-delay="70">
           <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 19 8-7-8-7v14ZM3 19l8-7-8-7v14Z" fill="currentColor" stroke="none"/></svg></span>
-          <h3>Hold to scrub at 2&times;</h3>
-          <p>Press and hold either side of the player. Right races forward, left rewinds, and release keeps playing from the frame you landed on.</p>
+          <h3>Hold right to play at 2&times;</h3>
+          <p>Press and hold the right half and the video keeps playing, just twice as fast. Left rewinds. Release drops straight back to your normal speed.</p>
         </article>
 
         <article class="bento-card" data-reveal data-reveal-delay="140">
@@ -260,14 +260,14 @@
           <div class="mob-update-mock" aria-hidden="true">
             <div class="mob-update-banner">
               <span class="mob-update-badge"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
-              <span class="mob-update-text"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+              <span class="mob-update-text"><strong>Update available</strong><small>MyCinema 1.1.0 is ready</small></span>
               <span class="mob-update-action">Update</span>
             </div>
             <div class="mob-update-sheet">
               <strong>What's new</strong>
               <ul>
-                <li>Hold either side to scrub at 2&times;</li>
-                <li>Subtitle timing fixes</li>
+                <li>Hold right to play at 2&times;</li>
+                <li>Smoother library scrolling</li>
                 <li>Faster poster cache</li>
               </ul>
               <div class="mob-progress"><i></i></div>
@@ -328,7 +328,7 @@
                 </div>
                 <div class="mp-update" aria-hidden="true">
                   <span class="mp-update-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
-                  <span class="mp-update-copy"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+                  <span class="mp-update-copy"><strong>Update available</strong><small>MyCinema 1.1.0 is ready</small></span>
                   <span class="mp-update-action">Update</span>
                 </div>
                 <div class="mp-shelves">
@@ -477,8 +477,8 @@
       <div class="mob-gestures">
         <div data-reveal>
           <span class="kicker">The signature gesture</span>
-          <h2>Hold either side.<br><span class="silver">Move at 2&times;.</span></h2>
-          <p>Press and hold the right half of the player and the video races forward at double speed; the left half rewinds. Let go and it keeps playing from wherever you landed.</p>
+          <h2>Hold right.<br><span class="silver">Play at 2&times;.</span></h2>
+          <p>Press and hold the right half of the player and the video keeps playing at double speed, sound and all. The left half rewinds. Let go and it drops straight back to your normal speed.</p>
           <ul class="panel-list">
             <li>Double-tap jumps &plusmn;10 seconds, on the half you tapped</li>
             <li>A single tap reveals or hides the controls</li>
@@ -496,7 +496,7 @@
           <article class="mob-gesture forward">
             <span class="mob-gesture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 19 8-7-8-7v14ZM3 19l8-7-8-7v14Z"/></svg></span>
             <h3>Hold right to forward</h3>
-            <p>Release and playback resumes instantly, with a small 2&times; pill confirming the speed.</p>
+            <p>No pause, no seek jump — the picture simply runs at 2&times; until you let go, with a small pill confirming the speed.</p>
             <div class="mob-timeline" aria-hidden="true"><i></i></div>
           </article>
           <ul class="mob-gesture-note">
@@ -525,15 +525,15 @@
         <div class="mob-update-visual" data-reveal data-reveal-delay="100">
           <div class="mob-update-banner" aria-hidden="true">
             <span class="mob-update-badge"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
-            <span class="mob-update-text"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+            <span class="mob-update-text"><strong>Update available</strong><small>MyCinema 1.1.0 is ready</small></span>
             <span class="mob-update-action">Update</span>
           </div>
           <div class="mob-update-sheet" aria-hidden="true">
             <strong>MyCinema 1.1.0</strong>
             <ul>
-              <li>Hold either side to scrub at 2&times;</li>
+              <li>Hold right to play at 2&times;</li>
               <li>SRT and VTT timing fixes</li>
-              <li>Faster poster cache on large folders</li>
+              <li>Smoothed the library and player UI</li>
             </ul>
             <div class="mob-progress"><i></i></div>
             <span class="mob-update-note">Downloading APK · 64%</span>

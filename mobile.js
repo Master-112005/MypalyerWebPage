@@ -40,6 +40,7 @@
   var phoneTitle = document.getElementById("phoneTitle");
   var phoneBody = document.getElementById("phoneBody");
   var phoneList = document.getElementById("phoneList");
+  var phoneFrame = document.querySelector(".mob-showcase-stage .mp-phone");
 
   var screenCopy = {
     library: {
@@ -50,7 +51,7 @@
     player: {
       title: "A player that disappears",
       body: "Controls fade away while you watch and return with a tap. The glass chrome keeps the picture first, even in landscape.",
-      points: ["Auto-hiding glass controls", "Hold either side to scrub at 2×", "Speed, aspect fit and wake lock"]
+      points: ["Auto-hiding glass controls", "Hold right to play at 2×", "Speed, aspect fit and wake lock"]
     },
     settings: {
       title: "Settings that stay small",
@@ -69,6 +70,10 @@
     screens.forEach(function (screen) {
       screen.hidden = screen.getAttribute("data-phone-screen") !== name;
     });
+
+    // The player is shown in landscape, like the app in fullscreen playback;
+    // library and settings keep the portrait frame.
+    if (phoneFrame) phoneFrame.classList.toggle("is-landscape", name === "player");
 
     var copy = screenCopy[name];
     if (!copy) return;
