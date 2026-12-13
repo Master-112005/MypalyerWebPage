@@ -13,34 +13,6 @@
   updateNav();
   window.addEventListener("scroll", updateNav, { passive: true });
 
-  /* ---------- welcome overlay ---------- */
-  var welcomeOverlay = document.getElementById("welcomeOverlay");
-  var welcomeTimer = 0;
-
-  function setWelcomeHint(text) {
-    var hint = document.getElementById("welcomeHint");
-    if (hint) hint.textContent = text;
-  }
-
-  function dismissWelcome() {
-    if (!welcomeOverlay || welcomeOverlay.hidden) return;
-    if (welcomeTimer) clearTimeout(welcomeTimer);
-    welcomeOverlay.classList.add("is-hidden");
-    setTimeout(function () { welcomeOverlay.hidden = true; }, 520);
-  }
-
-  if (welcomeOverlay) {
-    welcomeTimer = setTimeout(dismissWelcome, 5000);
-    var welcomeClose = document.getElementById("welcomeClose");
-    if (welcomeClose) welcomeClose.addEventListener("click", dismissWelcome);
-    welcomeOverlay.addEventListener("click", function (event) {
-      if (event.target === welcomeOverlay) dismissWelcome();
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !welcomeOverlay.hidden) dismissWelcome();
-    });
-  }
-
   /* ---------- keep the displayed version in sync with the latest release ---------- */
   var versionCacheKey = "myplayer-latest-release";
 
@@ -756,7 +728,6 @@
         /* Sound-on autoplay was blocked; start muted and unmute on first interaction. */
         autoMuted = true;
         paintVolume();
-        setWelcomeHint("Autoplay started quietly. Click anywhere and the sound comes on.");
         var retry = audio.play();
         if (retry && retry.catch) {
           retry.catch(function () {
