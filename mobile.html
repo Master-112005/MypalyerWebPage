@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MyCinema Mobile is the Android version of MyPlayer's cinema app: folder shelves, a glass player, hold-to-scrub at 2×, subtitles and local-only playback.">
+  <meta name="theme-color" content="#070707">
+  <meta name="color-scheme" content="dark">
+  <title>MyCinema Mobile — your local cinema on Android</title>
+  <link rel="icon" href="assets/mycinema-128.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-glow" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-nav" id="siteNav">
+    <a class="brand" href="index.html" aria-label="MyPlayer home">
+      <span class="brand-tile"><img src="assets/myplayer-64.png" alt="" width="32" height="32"></span>
+      <span class="brand-name">MyPlayer</span>
+      <span class="version-chip" data-mobile-version>&hellip;</span>
+    </a>
+    <nav class="nav-links" aria-label="MyCinema Mobile">
+      <a href="#features">Features</a>
+      <a href="#inside">Inside</a>
+      <a href="#gestures">Gestures</a>
+      <a href="#updates">Updates</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-glass btn-small nav-desktop" href="index.html">Desktop app</a>
+      <a class="btn btn-primary btn-small" href="https://github.com/Master-112005/MyPlayerMobile/releases/latest" target="_blank" rel="noopener" data-mobile-download>APK</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="mob-hero" id="top">
+      <div class="mob-hero-inner">
+        <div class="mob-hero-copy" data-reveal>
+          <span class="kicker"><span class="kicker-dot"></span>MyCinema for Android</span>
+          <h1>Your cinema.<br><span class="silver">In your pocket.</span></h1>
+          <p class="lede">The folder-grouped shelves and glass player from <strong>MyCinema</strong>, rebuilt as a native Android app. It plays the videos already on your phone — no uploads, no account, no cloud.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/Master-112005/MyPlayerMobile/releases/latest" target="_blank" rel="noopener" data-mobile-download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+              Download the APK
+            </a>
+            <a class="btn btn-glass" href="#features">See what's inside</a>
+          </div>
+          <ul class="hero-meta" aria-label="At a glance">
+            <li>Android 6.0+ · APK</li>
+            <li>Local files only</li>
+            <li>Version <span data-mobile-version>&hellip;</span></li>
+          </ul>
+        </div>
+
+        <div class="mob-hero-stage" data-reveal data-reveal-delay="120">
+          <div class="stage-halo" aria-hidden="true"></div>
+
+          <div class="mp-phone">
+            <span class="mp-island" aria-hidden="true"></span>
+            <div class="mp-screen">
+              <div class="mp-status" aria-hidden="true">
+                <span>9:41</span>
+                <span class="mp-status-icons">
+                  <svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M9 11.6 6.5 8.9a3.6 3.6 0 0 1 5 0L9 11.6Zm0-4.5a5.9 5.9 0 0 0-4.2 1.7L3.3 7.3a8.1 8.1 0 0 1 11.4 0l-1.5 1.5A5.9 5.9 0 0 0 9 7.1Zm0-4.1a9.9 9.9 0 0 0-7 2.9L.5 4.4a12 12 0 0 1 17 0L16 5.9a9.9 9.9 0 0 0-7-2.9Z"/></svg>
+                  <svg viewBox="0 0 24 12" aria-hidden="true"><rect x="0" y="1" width="20" height="10" rx="3" opacity=".4"/><rect x="2" y="3" width="15" height="6" rx="1.5"/><rect x="22" y="4" width="2" height="4" rx="1" opacity=".5"/></svg>
+                </span>
+              </div>
+
+              <div class="mp-view">
+                <div class="mp-topbar">
+                  <span class="mp-brand">MyCinema</span>
+                  <span class="mp-actions" aria-hidden="true">
+                    <span class="mp-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></span>
+                    <span class="mp-icon"><svg viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+                  </span>
+                </div>
+
+                <div class="mp-update" aria-hidden="true">
+                  <span class="mp-update-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+                  <span class="mp-update-copy"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+                  <span class="mp-update-action">Update</span>
+                </div>
+
+                <div class="mp-shelves">
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Camera</span><small>12 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-a"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:42</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Summer Trip</strong><small>Camera · 4K</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-b"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">1:18</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Night Drive</strong><small>Camera · 4K</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-c"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:09</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>First Snow</strong><small>Camera</small></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Movies</span><small>46 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-d"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">1:52</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Paper Moon</strong><small>Movies · 1080p</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-e"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:24</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Static</strong><small>Movies · 1080p</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-f"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">2:06</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Low Light</strong><small>Movies · 4K</small></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Downloads</span><small>8 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-c"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:31</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Concert Night</strong><small>Downloads</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-a"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:57</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>The Long Way</strong><small>Downloads</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-d"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">1:04</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Rooftop</strong><small>Downloads</small></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Series</span><small>21 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-e"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:48</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Episode 01</strong><small>Series · S1</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-f"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:52</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Episode 02</strong><small>Series · S1</small></span>
+                      </div>
+                      <div class="mp-card">
+                        <span class="mp-poster mp-poster-b"></span><span class="mp-scrim"></span>
+                        <span class="mp-duration">0:47</span>
+                        <span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span>
+                        <span class="mp-card-meta"><strong>Episode 03</strong><small>Series · S1</small></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="mp-homebar" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="mob-float mob-float-left" aria-hidden="true">
+            <span class="mob-float-icon"><svg viewBox="0 0 24 24"><path d="M11 19 3 12l8-7v14ZM21 19l-8-7 8-7v14Z"/></svg></span>
+            <span><strong>Rewind · 2&times;</strong><small>Hold the left edge</small></span>
+          </div>
+          <div class="mob-float mob-float-right" aria-hidden="true">
+            <span class="mob-float-icon"><svg viewBox="0 0 24 24"><path d="m13 19 8-7-8-7v14ZM3 19l8-7-8-7v14Z"/></svg></span>
+            <span><strong>Forward · 2&times;</strong><small>Hold the right edge</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="section-head" data-reveal>
+        <span class="kicker">What's inside</span>
+        <h2>The desktop library,<br>without the desk.</h2>
+        <p>Everything that makes MyCinema feel like MyCinema is here — shelves, resume, subtitles and the hold-to-scrub gesture — sized for one thumb.</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card bento-wide mob-shelf-card" data-reveal>
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
+          <h3>Folder-grouped shelves</h3>
+          <p>Every folder becomes its own horizontal shelf, with poster art, duration and resume progress. Camera, Movies, Downloads and Series stay in the order you expect.</p>
+          <div class="mob-shelf-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="bento-card" data-reveal data-reveal-delay="70">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 19 8-7-8-7v14ZM3 19l8-7-8-7v14Z" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Hold to scrub at 2&times;</h3>
+          <p>Press and hold either side of the player. Right races forward, left rewinds, and release keeps playing from the frame you landed on.</p>
+        </article>
+
+        <article class="bento-card" data-reveal data-reveal-delay="140">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg></span>
+          <h3>Resume where you stopped</h3>
+          <p>Close the app mid-film and the shelf remembers. Cards show a progress bar, and the player offers a clean start only when you ask for it.</p>
+        </article>
+
+        <article class="bento-card" data-reveal>
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M13 12h4M7 15.5h3M12 15.5h5"/></svg></span>
+          <h3>SRT and VTT subtitles</h3>
+          <p>Load an SRT or VTT file from the player. Cues follow playback and seeking, with adjustable size and position.</p>
+        </article>
+
+        <article class="bento-card" data-reveal data-reveal-delay="70">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M16 8h4M4 16h4M12 16h8"/><circle cx="14" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></svg></span>
+          <h3>Speed, fit and rotation</h3>
+          <p>Open the playback sheet for speed, aspect fit, mute and orientation. The controls fade away while you watch.</p>
+        </article>
+
+        <article class="bento-card bento-full mob-update-card" data-reveal>
+          <div>
+            <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+            <h3>New releases arrive in the app</h3>
+            <p>MyCinema checks the GitHub release feed, shows a quiet banner when a newer version exists, and hands the APK to Android's installer when you tap Install.</p>
+          </div>
+          <div class="mob-update-mock" aria-hidden="true">
+            <div class="mob-update-banner">
+              <span class="mob-update-badge"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+              <span class="mob-update-text"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+              <span class="mob-update-action">Update</span>
+            </div>
+            <div class="mob-update-sheet">
+              <strong>What's new</strong>
+              <ul>
+                <li>Hold either side to scrub at 2&times;</li>
+                <li>Subtitle timing fixes</li>
+                <li>Faster poster cache</li>
+              </ul>
+              <div class="mob-progress"><i></i></div>
+              <span class="mob-update-note">Downloading APK · 64%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="spec-strip" data-reveal>
+        <div><span class="spec-label">Platform</span><strong>Android 6.0+</strong></div>
+        <div><span class="spec-label">Library</span><strong>Local files only</strong></div>
+        <div><span class="spec-label">Subtitles</span><strong>SRT · VTT</strong></div>
+        <div><span class="spec-label">Updates</span><strong>In-app APK</strong></div>
+      </div>
+    </section>
+
+    <!-- ============ INSIDE ============ -->
+    <section class="section" id="inside">
+      <div class="mob-showcase">
+        <div class="mob-showcase-copy" data-reveal>
+          <span class="kicker">Take a closer look</span>
+          <h2 id="phoneTitle">A library that knows your folders</h2>
+          <p id="phoneBody">Videos are grouped by the folder they live in, each shelf scrolling sideways with poster art, duration and resume progress.</p>
+          <ul class="panel-list" id="phoneList">
+            <li>MediaStore and SAF folder sources</li>
+            <li>Search across every shelf</li>
+            <li>Poster cache built on-device</li>
+          </ul>
+        </div>
+
+        <div class="mob-showcase-stage" data-reveal data-reveal-delay="100">
+          <div class="phone-tabs" role="tablist" aria-label="Preview MyCinema screens">
+            <button class="phone-tab" type="button" role="tab" id="phoneTabLibrary" aria-selected="true" aria-controls="phonePanelLibrary" data-phone-tab="library">Library</button>
+            <button class="phone-tab" type="button" role="tab" id="phoneTabPlayer" aria-selected="false" aria-controls="phonePanelPlayer" data-phone-tab="player">Player</button>
+            <button class="phone-tab" type="button" role="tab" id="phoneTabSettings" aria-selected="false" aria-controls="phonePanelSettings" data-phone-tab="settings">Settings</button>
+          </div>
+
+          <div class="mp-phone">
+            <span class="mp-island" aria-hidden="true"></span>
+            <div class="mp-screen">
+              <!-- library -->
+              <div class="mp-view" data-phone-screen="library" id="phonePanelLibrary" role="tabpanel" aria-labelledby="phoneTabLibrary">
+                <div class="mp-status" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="mp-status-icons">
+                    <svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                    <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M9 11.6 6.5 8.9a3.6 3.6 0 0 1 5 0L9 11.6Zm0-4.5a5.9 5.9 0 0 0-4.2 1.7L3.3 7.3a8.1 8.1 0 0 1 11.4 0l-1.5 1.5A5.9 5.9 0 0 0 9 7.1Zm0-4.1a9.9 9.9 0 0 0-7 2.9L.5 4.4a12 12 0 0 1 17 0L16 5.9a9.9 9.9 0 0 0-7-2.9Z"/></svg>
+                    <svg viewBox="0 0 24 12" aria-hidden="true"><rect x="0" y="1" width="20" height="10" rx="3" opacity=".4"/><rect x="2" y="3" width="15" height="6" rx="1.5"/><rect x="22" y="4" width="2" height="4" rx="1" opacity=".5"/></svg>
+                  </span>
+                </div>
+                <div class="mp-topbar">
+                  <span class="mp-brand">MyCinema</span>
+                  <span class="mp-actions" aria-hidden="true">
+                    <span class="mp-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></span>
+                    <span class="mp-icon"><svg viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+                  </span>
+                </div>
+                <div class="mp-update" aria-hidden="true">
+                  <span class="mp-update-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+                  <span class="mp-update-copy"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+                  <span class="mp-update-action">Update</span>
+                </div>
+                <div class="mp-shelves">
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Camera</span><small>12 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card"><span class="mp-poster mp-poster-a"></span><span class="mp-scrim"></span><span class="mp-duration">0:42</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Summer Trip</strong><small>Camera · 4K</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-b"></span><span class="mp-scrim"></span><span class="mp-duration">1:18</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Night Drive</strong><small>Camera · 4K</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-c"></span><span class="mp-scrim"></span><span class="mp-duration">0:09</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>First Snow</strong><small>Camera</small></span></div>
+                    </div>
+                  </div>
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Movies</span><small>46 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card"><span class="mp-poster mp-poster-d"></span><span class="mp-scrim"></span><span class="mp-duration">1:52</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Paper Moon</strong><small>Movies · 1080p</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-e"></span><span class="mp-scrim"></span><span class="mp-duration">0:24</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Static</strong><small>Movies · 1080p</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-f"></span><span class="mp-scrim"></span><span class="mp-duration">2:06</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Low Light</strong><small>Movies · 4K</small></span></div>
+                    </div>
+                  </div>
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Downloads</span><small>8 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card"><span class="mp-poster mp-poster-c"></span><span class="mp-scrim"></span><span class="mp-duration">0:31</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Concert Night</strong><small>Downloads</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-a"></span><span class="mp-scrim"></span><span class="mp-duration">0:57</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>The Long Way</strong><small>Downloads</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-d"></span><span class="mp-scrim"></span><span class="mp-duration">1:04</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Rooftop</strong><small>Downloads</small></span></div>
+                    </div>
+                  </div>
+                  <div class="mp-shelf">
+                    <div class="mp-shelf-head"><span>Series</span><small>21 videos</small></div>
+                    <div class="mp-row">
+                      <div class="mp-card"><span class="mp-poster mp-poster-e"></span><span class="mp-scrim"></span><span class="mp-duration">0:48</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Episode 01</strong><small>Series · S1</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-f"></span><span class="mp-scrim"></span><span class="mp-duration">0:52</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Episode 02</strong><small>Series · S1</small></span></div>
+                      <div class="mp-card"><span class="mp-poster mp-poster-b"></span><span class="mp-scrim"></span><span class="mp-duration">0:47</span><span class="mp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></span><span class="mp-card-meta"><strong>Episode 03</strong><small>Series · S1</small></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- player -->
+              <div class="mp-view mp-player" data-phone-screen="player" id="phonePanelPlayer" role="tabpanel" aria-labelledby="phoneTabPlayer" hidden>
+                <div class="mp-status" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="mp-status-icons">
+                    <svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                    <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M9 11.6 6.5 8.9a3.6 3.6 0 0 1 5 0L9 11.6Zm0-4.5a5.9 5.9 0 0 0-4.2 1.7L3.3 7.3a8.1 8.1 0 0 1 11.4 0l-1.5 1.5A5.9 5.9 0 0 0 9 7.1Zm0-4.1a9.9 9.9 0 0 0-7 2.9L.5 4.4a12 12 0 0 1 17 0L16 5.9a9.9 9.9 0 0 0-7-2.9Z"/></svg>
+                    <svg viewBox="0 0 24 12" aria-hidden="true"><rect x="0" y="1" width="20" height="10" rx="3" opacity=".4"/><rect x="2" y="3" width="15" height="6" rx="1.5"/><rect x="22" y="4" width="2" height="4" rx="1" opacity=".5"/></svg>
+                  </span>
+                </div>
+                <div class="mp-video" aria-hidden="true"></div>
+                <div class="mp-player-top" aria-hidden="true">
+                  <span class="mp-icon dark"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span>
+                  <span class="mp-title-block"><small>NOW PLAYING</small><strong>Night Drive</strong></span>
+                  <span class="mp-icon dark"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+                </div>
+                <div class="mp-fastseek" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m13 19 8-7-8-7v14ZM3 19l8-7-8-7v14Z"/></svg>
+                  <strong>2&times;</strong>
+                  <small>1:24</small>
+                </div>
+                <div class="mp-transport" aria-hidden="true">
+                  <span class="mp-transport-button"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 4v6h6"/></svg></span>
+                  <span class="mp-transport-button main"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg></span>
+                  <span class="mp-transport-button"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 6"/><path d="M20 4v6h-6"/></svg></span>
+                </div>
+                <div class="mp-player-bottom" aria-hidden="true">
+                  <div class="mp-timeline">
+                    <span>4:12</span>
+                    <span class="mp-seek"><i></i><b></b></span>
+                    <span>-2:48</span>
+                  </div>
+                  <div class="mp-controls">
+                    <span class="mp-control"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6 9 12l10 6V6Z"/></svg></span>
+                    <span class="mp-control"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M13 12h4M7 15.5h3M12 15.5h5"/></svg></span>
+                    <span class="mp-control speed">1&times;</span>
+                    <span class="spacer"></span>
+                    <span class="mp-control"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6"/></svg></span>
+                    <span class="mp-control"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 21h5v-5M3 3l7 7M21 21l-7-7"/></svg></span>
+                    <span class="mp-control"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l10 6-10 6V6Z"/></svg></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- settings -->
+              <div class="mp-view mp-settings" data-phone-screen="settings" id="phonePanelSettings" role="tabpanel" aria-labelledby="phoneTabSettings" hidden>
+                <div class="mp-status" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="mp-status-icons">
+                    <svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                    <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M9 11.6 6.5 8.9a3.6 3.6 0 0 1 5 0L9 11.6Zm0-4.5a5.9 5.9 0 0 0-4.2 1.7L3.3 7.3a8.1 8.1 0 0 1 11.4 0l-1.5 1.5A5.9 5.9 0 0 0 9 7.1Zm0-4.1a9.9 9.9 0 0 0-7 2.9L.5 4.4a12 12 0 0 1 17 0L16 5.9a9.9 9.9 0 0 0-7-2.9Z"/></svg>
+                    <svg viewBox="0 0 24 12" aria-hidden="true"><rect x="0" y="1" width="20" height="10" rx="3" opacity=".4"/><rect x="2" y="3" width="15" height="6" rx="1.5"/><rect x="22" y="4" width="2" height="4" rx="1" opacity=".5"/></svg>
+                  </span>
+                </div>
+                <span class="mp-sheet-grip" aria-hidden="true"></span>
+                <div class="mp-set-head">
+                  <h4>Settings</h4>
+                  <span class="mp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></span>
+                </div>
+                <div class="mp-set-body">
+                  <div class="mp-set-row">
+                    <span class="mp-set-icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span>
+                    <span class="mp-set-copy"><strong>Video folders</strong><small>Add or manage library folders</small></span>
+                    <span class="mp-ghost">Add folder</span>
+                  </div>
+                  <div class="mp-set-row">
+                    <span class="mp-set-icon"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 12-2L20 12M4 12l2.4 5a7 7 0 0 0 12-2"/></svg></span>
+                    <span class="mp-set-copy"><strong>Refresh library</strong><small>Rescan added folders</small></span>
+                    <span class="mp-ghost">Refresh</span>
+                  </div>
+                  <div class="mp-set-row">
+                    <span class="mp-set-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg></span>
+                    <span class="mp-set-copy"><strong>Tap video to play or pause</strong><small>One tap toggles playback</small></span>
+                    <span class="mp-switch" aria-hidden="true"></span>
+                  </div>
+                  <div class="mp-set-row">
+                    <span class="mp-set-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></span>
+                    <span class="mp-set-copy"><strong>Continue where I left off</strong><small>Resume videos from their last position</small></span>
+                    <span class="mp-switch on" aria-hidden="true"></span>
+                  </div>
+                  <div class="mp-set-row">
+                    <span class="mp-set-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+                    <span class="mp-set-copy"><strong>Automatic updates</strong><small>Check GitHub releases on launch</small></span>
+                    <span class="mp-switch on" aria-hidden="true"></span>
+                  </div>
+                  <div class="mp-set-row">
+                    <span class="mp-set-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg></span>
+                    <span class="mp-set-copy"><strong>App updates</strong><small>MyCinema 1.0.0 · Up to date</small></span>
+                    <span class="mp-ghost">Check now</span>
+                  </div>
+                  <div class="mp-set-row">
+                    <span class="mp-set-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+                    <span class="mp-set-copy"><strong>About MyCinema</strong><small>Local video player · Android</small></span>
+                    <span class="mp-ghost">1.0.0</span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="mp-homebar" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GESTURES ============ -->
+    <section class="section" id="gestures">
+      <div class="mob-gestures">
+        <div data-reveal>
+          <span class="kicker">The signature gesture</span>
+          <h2>Hold either side.<br><span class="silver">Move at 2&times;.</span></h2>
+          <p>Press and hold the right half of the player and the video races forward at double speed; the left half rewinds. Let go and it keeps playing from wherever you landed.</p>
+          <ul class="panel-list">
+            <li>Double-tap jumps &plusmn;10 seconds, on the half you tapped</li>
+            <li>A single tap reveals or hides the controls</li>
+            <li>Works with the controls hidden</li>
+          </ul>
+        </div>
+
+        <div class="mob-gesture-grid" data-reveal data-reveal-delay="100">
+          <article class="mob-gesture rewind">
+            <span class="mob-gesture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19 3 12l8-7v14ZM21 19l-8-7 8-7v14Z"/></svg></span>
+            <h3>Hold left to rewind</h3>
+            <p>Two media seconds per second, with the timeline following along under your thumb.</p>
+            <div class="mob-timeline" aria-hidden="true"><i></i></div>
+          </article>
+          <article class="mob-gesture forward">
+            <span class="mob-gesture-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 19 8-7-8-7v14ZM3 19l8-7-8-7v14Z"/></svg></span>
+            <h3>Hold right to forward</h3>
+            <p>Release and playback resumes instantly, with a small 2&times; pill confirming the speed.</p>
+            <div class="mob-timeline" aria-hidden="true"><i></i></div>
+          </article>
+          <ul class="mob-gesture-note">
+            <li>No accidental seeking: a hold has to settle first</li>
+            <li>Tap suppression keeps the chrome hidden</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UPDATES ============ -->
+    <section class="section" id="updates">
+      <div class="mob-updates">
+        <div data-reveal>
+          <span class="kicker">Updates</span>
+          <h2>It updates itself.</h2>
+          <p>MyCinema checks the GitHub release feed, shows a quiet banner when something newer exists, and hands the APK to Android's installer when you tap Install.</p>
+          <ul class="panel-list">
+            <li>Checks at launch and every six hours</li>
+            <li>Release notes before you install</li>
+            <li>Dismiss a version and it stays quiet</li>
+            <li>Your library, folders and resume points stay put</li>
+          </ul>
+        </div>
+
+        <div class="mob-update-visual" data-reveal data-reveal-delay="100">
+          <div class="mob-update-banner" aria-hidden="true">
+            <span class="mob-update-badge"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+            <span class="mob-update-text"><strong>Update available</strong><small>MyCinema 1.1 is ready</small></span>
+            <span class="mob-update-action">Update</span>
+          </div>
+          <div class="mob-update-sheet" aria-hidden="true">
+            <strong>MyCinema 1.1.0</strong>
+            <ul>
+              <li>Hold either side to scrub at 2&times;</li>
+              <li>SRT and VTT timing fixes</li>
+              <li>Faster poster cache on large folders</li>
+            </ul>
+            <div class="mob-progress"><i></i></div>
+            <span class="mob-update-note">Downloading APK · 64%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq-section" id="faq">
+      <div class="section-head" data-reveal>
+        <span class="kicker">Questions</span>
+        <h2>The short answers.</h2>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details class="faq-item" open>
+          <summary>Do I need an account or a cloud service?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>No. MyCinema reads videos from your phone's media library or from folders you pick with Android's folder picker. Nothing is uploaded, and there is no sign-in, sync or telemetry.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I install the APK?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>Download the latest APK from GitHub Releases and open it. Android asks once for permission to install apps from that source; after that, updates install the same way from inside MyCinema.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which video formats can it play?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>Playback uses the codecs Android provides on your device. MP4 with H.264/AAC is the safest bet; MKV, WebM, AVI and others depend on the phone. If a file has no picture or sound, the device is missing that codec.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do updates reach the app?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>MyCinema asks GitHub for the latest release, compares the version and offers the APK when it is newer. You can also check manually from Settings &rarr; App updates. Updates only install over older builds signed with the same key.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is there an iPhone version?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>Not yet. This build is Android-first. The same web layer runs in a desktop browser, but the packaged app targets Android 6.0 and newer.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it replace MyCinema on Windows?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+          <p>No — it is the pocket version. MyPlayer for Windows still bundles the full MyMusic, MyCinema and MyPhotos suite with libmpv playback and the complete desktop library.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="download" id="download">
+      <div class="download-panel" data-reveal>
+        <div class="download-glow" aria-hidden="true"></div>
+        <span class="kicker kicker-center">Ready when you are</span>
+        <h2>Pocket cinema.<br><span class="silver">Zero cloud.</span></h2>
+        <p>MyCinema Mobile for Android. Free, local, and built from the same glass as MyPlayer.</p>
+        <div class="hero-cta center">
+          <a class="btn btn-primary" href="https://github.com/Master-112005/MyPlayerMobile/releases/latest" target="_blank" rel="noopener" data-mobile-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+            Download APK <span data-mobile-version></span>
+          </a>
+          <a class="btn btn-glass" href="https://github.com/Master-112005/MyPlayerMobile" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <p class="download-note">Android 6.0+ · APK · Local files only</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="MyPlayer home">
+          <span class="brand-tile"><img src="assets/myplayer-64.png" alt="" width="32" height="32"></span>
+          <span class="brand-name">MyPlayer</span>
+        </a>
+        <p>The pocket cinema from MyPlayer — local shelves, a glass player and no cloud in sight.</p>
+      </div>
+      <nav class="footer-col" aria-label="MyCinema Mobile links">
+        <span class="footer-title">MyCinema Mobile</span>
+        <a href="#features">Features</a>
+        <a href="#inside">Inside</a>
+        <a href="#gestures">Gestures</a>
+        <a href="#updates">Updates</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <span class="footer-title">Resources</span>
+        <a href="https://github.com/Master-112005/MyPlayerMobile/releases/latest" target="_blank" rel="noopener">Download APK</a>
+        <a href="https://github.com/Master-112005/MyPlayerMobile" target="_blank" rel="noopener">Mobile on GitHub</a>
+        <a href="index.html">MyPlayer for Windows</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MyPlayer · MyCinema Mobile · Version <span data-mobile-version>&hellip;</span></span>
+      <span>Android-first. Built with glass.</span>
+    </div>
+  </footer>
+
+  <script src="mobile.js"></script>
+</body>
+</html>
