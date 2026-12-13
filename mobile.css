@@ -1003,10 +1003,6 @@
 
 /* ---------------- responsive ---------------- */
 
-@media (max-width: 620px) {
-  .nav-desktop { display: none; }
-}
-
 @media (max-width: 1060px) {
   .mob-hero { padding: 112px 0 20px; }
   .mob-hero-inner { grid-template-columns: 1fr; gap: 40px; }

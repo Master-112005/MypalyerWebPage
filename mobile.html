@@ -23,7 +23,7 @@
   </div>
 
   <header class="site-nav" id="siteNav">
-    <a class="brand" href="index.html" aria-label="MyPlayer home">
+    <a class="brand" href="#top" aria-label="MyCinema Mobile home">
       <span class="brand-tile"><img src="assets/myplayer-64.png" alt="" width="32" height="32"></span>
       <span class="brand-name">MyPlayer</span>
       <span class="version-chip" data-mobile-version>&hellip;</span>
@@ -36,7 +36,10 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-glass btn-small nav-desktop" href="index.html">Desktop app</a>
+      <div class="suite-switch" role="group" aria-label="Choose MyPlayer version">
+        <a href="index.html">Windows</a>
+        <a href="mobile.html" aria-current="page">Mobile</a>
+      </div>
       <a class="btn btn-primary btn-small" href="https://github.com/Master-112005/MyPlayerMobile/releases/latest" target="_blank" rel="noopener" data-mobile-download>APK</a>
     </div>
   </header>
@@ -596,7 +599,7 @@
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="MyPlayer home">
+        <a class="brand" href="#top" aria-label="MyCinema Mobile home">
           <span class="brand-tile"><img src="assets/myplayer-64.png" alt="" width="32" height="32"></span>
           <span class="brand-name">MyPlayer</span>
         </a>

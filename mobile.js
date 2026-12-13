@@ -161,14 +161,32 @@
       return response.json();
     }).then(function (release) {
       var version = release && typeof release.tag_name === "string" ? release.tag_name.replace(/^v/i, "") : "";
-      if (!parseVersion(version)) return;
+      if (!parseVersion(version)) throw new Error("Unreadable release version");
       paintVersion(version);
       useApkAsset(release);
       try {
         window.localStorage.setItem(versionCacheKey, JSON.stringify({ version: version, savedAt: Date.now() }));
       } catch (error) {}
     }).catch(function () {
-      /* Offline, rate-limited or no release yet: keep the cache and the placeholder. */
+      // The API is anonymous and rate-limited. raw.githubusercontent.com sends
+      // CORS headers, so the version in the app's config is a dependable fallback.
+      return window.fetch("https://raw.githubusercontent.com/Master-112005/MyPlayerMobile/master/www/js/core/config.js", {
+        cache: "no-store",
+        credentials: "omit"
+      }).then(function (response) {
+        if (!response.ok) throw new Error("Config request failed: " + response.status);
+        return response.text();
+      }).then(function (text) {
+        var match = /APP_VERSION\s*=\s*['"]([0-9]+\.[0-9]+\.[0-9]+)['"]/.exec(text || "");
+        var version = match ? match[1] : "";
+        if (!parseVersion(version)) return;
+        paintVersion(version);
+        try {
+          window.localStorage.setItem(versionCacheKey, JSON.stringify({ version: version, savedAt: Date.now() }));
+        } catch (error) {}
+      }).catch(function () {
+        /* Offline: keep the cache and the placeholder. */
+      });
     });
   }
 

@@ -92,7 +92,24 @@
         window.localStorage.setItem(versionCacheKey, JSON.stringify({ version: version, savedAt: Date.now() }));
       } catch (error) {}
     }).catch(function () {
-      /* Offline or rate-limited: keep the cached version or the placeholder. */
+      // The API is anonymous and rate-limited. raw.githubusercontent.com sends
+      // CORS headers, so package.json on the default branch is a dependable fallback.
+      return window.fetch("https://raw.githubusercontent.com/Master-112005/MyPlayer/main/package.json", {
+        cache: "no-store",
+        credentials: "omit"
+      }).then(function (response) {
+        if (!response.ok) throw new Error("Package request failed: " + response.status);
+        return response.json();
+      }).then(function (pkg) {
+        var version = pkg && typeof pkg.version === "string" ? pkg.version : "";
+        if (!parseVersion(version)) return;
+        paintVersion(version);
+        try {
+          window.localStorage.setItem(versionCacheKey, JSON.stringify({ version: version, savedAt: Date.now() }));
+        } catch (error) {}
+      }).catch(function () {
+        /* Offline: keep the cached version or the placeholder. */
+      });
     });
   }
 
