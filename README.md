@@ -47,7 +47,7 @@ The mobile page promotes only **MyCinema Mobile** for Android:
 2. **Features (`#features`)** — bento cards for folder-grouped shelves, hold-to-play at 2×, resume progress, SRT/VTT subtitles, speed/fit/rotation and in-app APK updates. The spec strip lists Android 6.0+, local files only, SRT/VTT subtitles and in-app APK updates.
 3. **Live Captions (`#live-captions`)** — its own standalone section placed **above** “Take a closer look.” See below.
 4. **Inside (`#inside`)** — “Take a closer look” with a three-tab interactive phone preview (**Library**, **Player**, **Settings**). Selecting a tab swaps the screen shown inside the phone frame, updates the surrounding heading, paragraph and bullet list, and rotates the phone into landscape for the Player tab. The preview includes phone-style library shelves, playback controls, the settings list and home bar.
-5. **Gestures (`#gestures`)** — explains the signature hold-left-to-rewind / hold-right-to-forward 2× gesture with rewind/forward cards, tiny timeline demos and gesture notes.
+5. **Gestures (`#gestures`)** — explains the signature hold-left-to-rewind / hold-right-to-forward 2× gesture with rewind/forward cards, tiny timeline demos and gesture notes. Below it, a **Swipe gestures** block adds six glass cards with direction arrows: **Swipe left** (right → left) and **Swipe right** (left → right) scrub the timeline and seek on release; **Swipe up / Swipe down** on the far-left edge brighten and dim the picture; **Swipe up / Swipe down** on the far-right edge raise and lower the volume. Shared notes state that the edge strips are the outer 16% of the video, horizontal drags are proportional to the timeline, and a vertical drag in the centre does nothing.
 6. **Updates (`#updates`)** — update banner and “What's new” sheet mockup alongside copy explaining the GitHub release feed, launch/six-hour checks, release notes and quiet dismissal.
 7. **FAQ (`#faq`)** — account/cloud, APK install, video formats, update delivery, iPhone availability and Windows relationship questions.
 8. **Download (`#download`)** — APK download panel linking to the latest release and GitHub repository.
@@ -164,6 +164,7 @@ Adds only what the Android page needs, reusing the tokens from `windows.css`:
 - Floating rewind/forward chips.
 - Mobile feature card art (`mob-shelf-art`, update banner/sheet mockup).
 - `mob-showcase`, gesture grid/cards/notes and updates section layouts.
+- The **Swipe gestures** block: `.mob-swipe` divider/header, `.mob-swipe-grid` (3 columns on desktop, 2 columns below 1060px, 1 column below 760px), `.mob-swipe-card` glass tiles, arrow `.mob-swipe-icon`, `.mob-swipe-tag` direction/edge labels, and the shared `.mob-gesture-note` footnotes.
 - Mobile-only responsive rules at 1060px, 900px, 760px and 560px, plus reduced-motion overrides.
 
 ### `windows.js`

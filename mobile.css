@@ -1039,6 +1039,111 @@
   content: "";
 }
 
+/* ---------------- swipe gestures ---------------- */
+
+.mob-swipe {
+  margin-top: 36px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+}
+.mob-swipe-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 18px;
+}
+.mob-swipe-head h3 {
+  margin: 10px 0 0;
+  font-size: clamp(23px, 2.4vw, 30px);
+  font-weight: 640;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+.mob-swipe-head p {
+  flex: 1 1 320px;
+  max-width: 470px;
+  margin: 0 0 2px auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.62;
+}
+.mob-swipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mob-swipe-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  padding: 15px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 14px 34px rgba(0, 0, 0, .2);
+}
+.mob-swipe-card::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(circle at 12% 0%, rgba(255, 255, 255, .1), transparent 46%);
+}
+.mob-swipe-icon {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.mob-swipe-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mob-swipe-copy { position: relative; min-width: 0; }
+.mob-swipe-tag {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--faint);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.mob-swipe-card h4 {
+  margin: 0 0 5px;
+  font-size: 13.5px;
+  font-weight: 640;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+.mob-swipe-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.52;
+}
+.mob-swipe-note {
+  margin-top: 2px;
+  padding-top: 2px;
+}
+
 /* ---------------- updates ---------------- */
 
 .mob-updates {
@@ -1082,6 +1187,7 @@
   .mob-showcase,
   .mob-gestures,
   .mob-updates { grid-template-columns: 1fr; gap: 34px; }
+  .mob-swipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mob-showcase-copy { max-width: 620px; }
   .mob-showcase-stage { order: 2; }
   .mob-update-card { grid-template-columns: 1fr; }
@@ -1103,6 +1209,11 @@
   .mob-hero-stage .stage-halo { width: 380px; height: 380px; }
   .mob-gesture-grid { grid-template-columns: 1fr; }
   .mob-gesture-note { grid-column: auto; }
+  .mob-swipe { margin-top: 28px; padding-top: 24px; }
+  .mob-swipe-head { margin-bottom: 14px; }
+  .mob-swipe-head p { flex-basis: 100%; max-width: none; margin-left: 0; }
+  .mob-swipe-grid { grid-template-columns: 1fr; }
+  .mob-swipe-card { padding: 14px 15px; }
   .mob-update-visual { padding: 16px; border-radius: 20px; }
 }
 
@@ -1116,6 +1227,9 @@
   .mp-island { top: 15px; }
   .mp-shelves { gap: 11px; }
   .mob-showcase-stage { gap: 18px; }
+  .mob-swipe-tag { font-size: 8.5px; }
+  .mob-swipe-card { padding: 13px 14px; gap: 12px; }
+  .mob-swipe-icon { width: 35px; height: 35px; border-radius: 11px; }
   .phone-tabs { width: 100%; }
   .phone-tab { flex: 1; padding: 8px 8px; font-size: 11px; }
   .mob-update-banner { gap: 8px; padding: 8px; }
