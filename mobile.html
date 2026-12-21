@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="dark">
   <title>MyCinema Mobile — your local cinema on Android</title>
   <link rel="icon" href="assets/mycinema-128.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="windows.css">
   <link rel="stylesheet" href="mobile.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -37,7 +37,7 @@
     </nav>
     <div class="nav-actions">
       <div class="suite-switch" role="group" aria-label="Choose MyPlayer version">
-        <a href="index.html">Windows</a>
+        <a href="windows.html">Windows</a>
         <a href="mobile.html" aria-current="page">Mobile</a>
       </div>
       <a class="btn btn-primary btn-small" href="https://github.com/Master-112005/MyPlayerMobile/releases/latest" target="_blank" rel="noopener" data-mobile-download>APK</a>
@@ -285,6 +285,34 @@
       </div>
     </section>
 
+    <!-- ============ LIVE CAPTIONS ============ -->
+    <section class="section live-captions-section" id="live-captions" aria-labelledby="liveCaptionsTitle">
+      <div class="section-head" data-reveal>
+        <span class="kicker">New feature</span>
+        <h2 id="liveCaptionsTitle">Live Captions.</h2>
+        <p>No subtitle file? MyCinema Mobile can write the captions for you.</p>
+      </div>
+
+      <div class="live-captions" data-reveal>
+        <figure class="live-captions-media">
+          <video controls muted loop playsinline autoplay preload="metadata" poster="assets/live-captions-poster.jpg" width="1920" height="1080" aria-label="MyCinema Mobile live captions demo">
+            <source src="assets/LiveCaptions.mp4" type="video/mp4">
+            Your browser doesn't support HTML video. <a href="assets/LiveCaptions.mp4">Download the clip</a>.
+          </video>
+          <figcaption class="live-captions-credit">Clip from Take_Charge_of_My_Heart_2026_S01E01</figcaption>
+        </figure>
+        <div class="live-captions-copy">
+          <h3>No SRT or VTT? No problem.</h3>
+          <p>MyCinema Mobile transcribes the speech on your phone and lays English captions over the video while you watch. Download a model once, then it all works offline.</p>
+          <ul class="panel-list">
+            <li>English, Japanese → English, Korean → English or Auto-detect → English</li>
+            <li>Fast (~150 MB) or Accurate (~370 MB) Whisper models — Accurate is worth it for Japanese and Korean</li>
+            <li>Choose a mode in Settings → Live captions, or from the Subtitles button in the player</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ INSIDE ============ -->
     <section class="section" id="inside">
       <div class="mob-showcase">
@@ -470,6 +498,7 @@
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- ============ GESTURES ============ -->
@@ -640,7 +669,7 @@
         <span class="footer-title">Resources</span>
         <a href="https://github.com/Master-112005/MyPlayerMobile/releases/latest" target="_blank" rel="noopener">Download APK</a>
         <a href="https://github.com/Master-112005/MyPlayerMobile" target="_blank" rel="noopener">Mobile on GitHub</a>
-        <a href="index.html">MyPlayer for Windows</a>
+        <a href="windows.html">MyPlayer for Windows</a>
       </nav>
     </div>
     <div class="footer-bottom">

@@ -3818,3 +3818,79 @@ html.js [data-reveal].is-visible {
 @media (max-width: 345px) {
   .brand-name { display: none; }
 }
+
+/* ---------------- live captions feature ---------------- */
+
+.live-captions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: center;
+  gap: 44px;
+}
+.live-captions-media {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, .42);
+}
+.live-captions-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.live-captions-credit {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(8, 8, 8, .62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, .9);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.live-captions-copy { min-width: 0; }
+.live-captions-copy h3 {
+  margin: 13px 0 0;
+  font-size: clamp(24px, 2.6vw, 33px);
+  font-weight: 640;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.live-captions-copy p {
+  margin: 14px 0 0;
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.66;
+}
+.live-captions-copy .panel-list { gap: 8px; margin-top: 18px; }
+
+@media (max-width: 940px) {
+  .live-captions { grid-template-columns: 1fr; gap: 26px; }
+  .live-captions-copy p { max-width: 560px; }
+}
+
+@media (max-width: 560px) {
+  .live-captions { gap: 20px; }
+  .live-captions-media { border-radius: 16px; }
+  .live-captions-credit { top: 8px; left: 8px; max-width: calc(100% - 16px); padding: 4px 8px; font-size: 9.5px; }
+  .live-captions-copy h3 { font-size: clamp(22px, 7vw, 28px); }
+}

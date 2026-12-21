@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="dark">
   <title>MyPlayer — Music, cinema and photos in one glass window</title>
   <link rel="icon" href="assets/myplayer-64.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="windows.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -35,7 +35,7 @@
     </nav>
     <div class="nav-actions">
       <div class="suite-switch" role="group" aria-label="Choose MyPlayer version">
-        <a href="index.html" aria-current="page">Windows</a>
+        <a href="windows.html" aria-current="page">Windows</a>
         <a href="mobile.html">Mobile</a>
       </div>
       <a class="btn btn-primary btn-small" href="https://github.com/Master-112005/MyPlayer/releases/latest" target="_blank" rel="noopener">Download</a>
@@ -315,6 +315,34 @@
         <div><span class="spec-label">Video engine</span><strong>libmpv + FFmpeg</strong></div>
         <div><span class="spec-label">Photo engine</span><strong>HEIC · TIFF · DNG · RAW</strong></div>
         <div><span class="spec-label">Runtime</span><strong>Electron 45 · vanilla JS</strong></div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE CAPTIONS ============ -->
+    <section class="section live-captions-section" id="live-captions" aria-labelledby="liveCaptionsTitle">
+      <div class="section-head" data-reveal>
+        <span class="kicker">New feature</span>
+        <h2 id="liveCaptionsTitle">Live Captions.</h2>
+        <p>No subtitle file? Let MyCinema listen and write the captions for you.</p>
+      </div>
+
+      <div class="live-captions" data-reveal>
+        <figure class="live-captions-media">
+          <video controls muted loop playsinline autoplay preload="metadata" poster="assets/live-captions-poster.jpg" width="1920" height="1080" aria-label="MyCinema live captions demo">
+            <source src="assets/LiveCaptions.mp4" type="video/mp4">
+            Your browser doesn't support HTML video. <a href="assets/LiveCaptions.mp4">Download the clip</a>.
+          </video>
+          <figcaption class="live-captions-credit">Clip from Take_Charge_of_My_Heart_2026_S01E01</figcaption>
+        </figure>
+        <div class="live-captions-copy">
+          <h3>Captions, even when there's no subtitle file.</h3>
+          <p>MyCinema listens to the audio of whatever you're watching and writes English captions on the fly, right inside the player. The speech engine and model download once, then everything runs offline on your PC.</p>
+          <ul class="panel-list">
+            <li>English, Japanese → English, Korean → English or Auto-detect → English</li>
+            <li>Fast (~150 MB) or Accurate (~370 MB) Whisper models — Accurate is best for Japanese and Korean</li>
+            <li>Pick a mode in the player's Subtitles panel or in MyCinema's settings</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -799,6 +827,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="windows.js"></script>
 </body>
 </html>
